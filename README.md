@@ -1,164 +1,58 @@
-# MUXBITE
+<p align="center">
+  <img src="muxbite.png" alt="Muxbite logo" width="120">
+</p>
 
-Independent AI research company building proprietary language models from the ground up.
+<h1 align="center">Muxbite</h1>
 
----
+Welcome to the official website of **Muxbite** — gamer, creator and builder.
 
-## Overview
+## What's here
 
-MUXBITE is an independent AI lab focused on training, fine-tuning, and deploying language models that are fast, capable, and accessible. The project spans model research, developer tooling, and consumer-facing products — all built in-house under one mission: safe, capable, and accessible AI for everyone.
+- **Games** — what I play, with filters by type
+- **Clips** — the latest drops and highlights
+- **Mini games** — beat my best score in the Aim Trainer and Car Race
+- **Shop** — official Muxbite merch: cap, t-shirt, hoodie, mousepad, mug, stickers and tote bag
+- **Handles** — every official social account in one place
 
-This repository serves as the central hub for the MUXBITE platform, including the model lineup documentation, product architecture, and developer resources.
+## Play the mini games
 
----
+- **Aim Trainer:** hit as many targets as you can in 30 seconds.
+- **Car Race:** dodge the traffic with ← → (or A / D). On a phone, tap the left or right side of the road.
 
-## Model Lineup
+Your best scores are saved on your device.
 
-MUXBITE ships a three-tier model family. Each tier is designed for a distinct use case and access level.
+## Order merch
 
-### MB1 — Free
+1. Pick your items and size, then add them to the cart.
+2. Press **Checkout** to copy your order.
+3. Send it to **@muxbite** on any official handle.
 
-The entry model. Fast, lightweight, and free to use. Fine-tuned on QLoRA over Mistral 7B using a curated blend of instruction-following, reading comprehension, and open-domain Q&A datasets. Built for everyday questions, coding assistance, and multilingual chat.
+Online payments aren't live yet.
 
-| Property | Value |
-|---|---|
-| Base model | Mistral 7B |
-| Method | QLoRA fine-tuning |
-| Context window | 8K tokens |
-| Access | Free |
-| Status | In training |
+## Find me
 
-Training data composition:
-- CodeAlpaca-20k — code generation and instruction following
-- SQuAD — reading comprehension and factual QA
-- Databricks Dolly-15k — open-domain instruction tuning
+Every official account is **@muxbite**:
 
-Total training examples: approximately 16,500.
+| | Platform | Handle |
+|:-:|---|---|
+| <img src="https://cdn.simpleicons.org/youtube/888888" width="20" alt="YouTube"> | [YouTube](https://www.youtube.com/@muxbite) | [@muxbite](https://www.youtube.com/@muxbite) |
+| <img src="https://cdn.simpleicons.org/instagram/888888" width="20" alt="Instagram"> | [Instagram](https://www.instagram.com/muxbite) | [@muxbite](https://www.instagram.com/muxbite) |
+| <img src="https://cdn.simpleicons.org/x/888888" width="20" alt="X"> | [X](https://x.com/muxbite) | [@muxbite](https://x.com/muxbite) |
+| <img src="https://cdn.simpleicons.org/twitch/888888" width="20" alt="Twitch"> | [Twitch](https://www.twitch.tv/muxbite) | [@muxbite](https://www.twitch.tv/muxbite) |
+| <img src="https://cdn.simpleicons.org/tiktok/888888" width="20" alt="TikTok"> | [TikTok](https://www.tiktok.com/@muxbite) | [@muxbite](https://www.tiktok.com/@muxbite) |
+| <img src="https://cdn.simpleicons.org/facebook/888888" width="20" alt="Facebook"> | [Facebook](https://www.facebook.com/muxbite) | [@muxbite](https://www.facebook.com/muxbite) |
+| <img src="https://cdn.simpleicons.org/threads/888888" width="20" alt="Threads"> | [Threads](https://www.threads.net/@muxbite) | [@muxbite](https://www.threads.net/@muxbite) |
+| <img src="https://cdn.simpleicons.org/telegram/888888" width="20" alt="Telegram"> | [Telegram](https://t.me/muxbite) | [@muxbite](https://t.me/muxbite) |
+| <img src="https://cdn.simpleicons.org/reddit/888888" width="20" alt="Reddit"> | [Reddit](https://www.reddit.com/user/muxbite) | [@muxbite](https://www.reddit.com/user/muxbite) |
+| <img src="https://cdn.simpleicons.org/github/888888" width="20" alt="GitHub"> | [GitHub](https://github.com/muxbite) | [@muxbite](https://github.com/muxbite) |
+| <img src="https://cdn.simpleicons.org/discord/888888" width="20" alt="Discord"> | Discord | @muxbite (invite link coming soon) |
 
----
+If an account isn’t listed here, it isn’t me.
 
-### MB2 — Pro
+## Tip
 
-The professional model. Extended context, stronger code generation, and deeper reasoning than MB1. Built for developers and teams who need reliability at scale.
-
-| Property | Value |
-|---|---|
-| Base model | MUXBITE Core |
-| Method | Instruction tuning |
-| Context window | 32K tokens |
-| Access | Pro plan |
-| Status | Planned |
-
----
-
-### MB3 — Flagship
-
-The frontier model. Multi-step chain-of-thought reasoning, agentic planning, and long-context analysis. MB3 is MUXBITE's most capable model and is intended for research, enterprise, and the hardest problems.
-
-| Property | Value |
-|---|---|
-| Base model | Proprietary |
-| Method | RLHF + Chain-of-Thought |
-| Context window | 128K tokens |
-| Access | Waitlist |
-| Status | Research phase |
+Switch between light and dark with the **Theme** button. And there might be a secret hiding somewhere. 👀
 
 ---
 
-### MUXBITE X — Flagship Agent
-
-MUXBITE X is the autonomous agent platform powered by MB3. It goes beyond single-turn chat — planning, executing, and adapting across multi-step tasks. MUXBITE X is the flagship product of the MUXBITE X division.
-
----
-
-## Product Architecture
-
-```
-MUXBITE
-├── MUXBITE X         — Agent platform (consumer-facing)
-├── MUXBITE Data      — B2B infrastructure and data services
-└── MUXBITE Research  — Model IP, licensing, and publications
-```
-
-Individual products follow an A–Z naming convention (e.g., MUXBITE C = Calculator, MUXBITE X = flagship agent).
-
----
-
-## Capabilities
-
-**Reasoning** — Chain-of-thought problem solving across math, logic, and science. Models decompose complex questions into explicit steps before producing an answer.
-
-**Code generation** — Write, review, and debug code across Python, JavaScript, C, and other languages. Training includes curated programming datasets for accurate, runnable output.
-
-**Multilingual understanding** — Native support for Hindi, Bengali, Urdu, and major global languages. MUXBITE is built from the ground up to serve underrepresented linguistic communities.
-
-**Agentic workflows** — MUXBITE X handles multi-step task planning and execution autonomously. Powered by MB3 under the hood.
-
----
-
-## Training Infrastructure
-
-MB1 is currently being trained using the following setup:
-
-- Platform: Google Colab (T4 GPU)
-- Framework: Hugging Face TRL 1.3.0 with PEFT
-- Method: QLoRA (4-bit quantization)
-- Storage: Google Drive at `/content/drive/MyDrive/MUXBITE/MB1/`
-- Library versions: `transformers`, `datasets`, `bitsandbytes`, `accelerate`, `peft`, `trl`
-
----
-
-## Repository Structure
-
-```
-muxbite/
-├── models/
-│   ├── mb1/              MB1 training scripts and configs
-│   ├── mb2/              MB2 architecture (planned)
-│   └── mb3/              MB3 research (planned)
-├── products/
-│   ├── muxbite-x/        Agent platform interface
-│   └── landing/          Public-facing landing pages
-├── docs/
-│   ├── model-cards/      Per-model documentation
-│   └── api/              API reference (planned)
-└── README.md
-```
-
----
-
-## Roadmap
-
-- [x] Define model hierarchy: MB1, MB2, MB3
-- [x] Begin MB1 fine-tuning on T4 GPU via Colab
-- [x] Build MUXBITE X agent interface
-- [ ] Complete MB1 training and evaluation
-- [ ] Publish MB1 model card
-- [ ] Open MB2 development
-- [ ] Release public API (beta)
-- [ ] MUXBITE X public launch
-- [ ] MB3 research preview
-
----
-
-## About
-
-MUXBITE is an independent AI research company. The goal is to build the full stack — from model weights to the end-user interface — under one roof, without depending on external AI providers.
-
-The company operates across three divisions: MUXBITE X (agent platform), MUXBITE Data (B2B infrastructure), and MUXBITE Research (IP and licensing). The long-term ambition is to build a vertically integrated AI company capable of training and serving frontier models, with a particular focus on multilingual and underserved language markets.
-
-MUXBITE intends to remain independent.
-
----
-
-## License
-
-Proprietary. All rights reserved. Model weights, training code, and product source are not open-sourced at this stage. Licensing inquiries can be directed to the MUXBITE Research division.
-
----
-
-## Contact
-
-Website: [muxbite.com](https://muxbite.com)  
-GitHub: [@MUXBITE](https://github.com/MUXBITE)  
-Research inquiries: research@muxbite.com
+© 2026 Muxbite
