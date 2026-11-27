@@ -1,985 +1,344 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta property="og:site_name" content="MUXBITE" />
-  <title>MUXBITE — AI Research and Products</title>
-  <link rel="icon" type="image/png" href="muxbite.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
-
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --white: #ffffff;
-      --off-white: #f7f7f5;
-      --light: #efefed;
-      --mid: #d0cfc9;
-      --muted: #888880;
-      --ink-light: #444440;
-      --ink: #1a1a18;
-      --black: #0c0c0a;
-      --border: rgba(0,0,0,0.09);
-      --border-mid: rgba(0,0,0,0.14);
-      --font-logo: 'Orbitron', sans-serif;
-      --font: 'Syne', sans-serif;
-      --font-mono: 'DM Mono', monospace;
-      --max: 1200px;
-      --nav-h: 62px;
-    }
-
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: var(--font);
-      background: var(--white);
-      color: var(--ink);
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    /* ─── NAV ─── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-      height: var(--nav-h);
-      display: flex; align-items: center;
-      padding: 0 36px;
-      background: rgba(255,255,255,0.94);
-      backdrop-filter: blur(16px) saturate(1.4);
-      -webkit-backdrop-filter: blur(16px) saturate(1.4);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-inner {
-      width: 100%; max-width: var(--max);
-      margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 24px;
-    }
-
-    .logo {
-      font-family: var(--font-logo);
-      font-size: 15px; font-weight: 900;
-      letter-spacing: 0.12em;
-      color: var(--black);
-      flex-shrink: 0;
-    }
-
-    .nav-links {
-      display: flex; align-items: center; gap: 28px;
-      list-style: none;
-      flex: 1;
-      justify-content: center;
-    }
-    .nav-links > li > a, .nav-links > li > button {
-      font-size: 13.5px; font-weight: 500;
-      color: var(--ink-light);
-      background: none; border: none; cursor: pointer;
-      letter-spacing: 0.01em;
-      padding: 0;
-      white-space: nowrap;
-      transition: color 0.15s;
-    }
-    .nav-links > li > a:hover,
-    .nav-links > li > button:hover { color: var(--black); }
-
-    .nav-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-
-    .nav-btn {
-      font-family: var(--font);
-      font-size: 13px; font-weight: 600;
-      padding: 9px 20px;
-      border-radius: 100px;
-      cursor: pointer;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
-      transition: all 0.15s;
-      display: inline-block;
-    }
-    .nav-btn-ghost {
-      background: transparent;
-      color: var(--ink);
-      border: 1.5px solid var(--border-mid);
-    }
-    .nav-btn-ghost:hover { border-color: var(--ink); }
-    .nav-btn-solid {
-      background: var(--black);
-      color: #fff;
-      border: 1.5px solid var(--black);
-    }
-    .nav-btn-solid:hover { background: #2a2a28; }
-
-    /* ─── HAMBURGER ─── */
-    .nav-hamburger {
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      gap: 5px;
-      width: 36px; height: 36px;
-      background: none; border: none;
-      cursor: pointer; padding: 4px;
-      flex-shrink: 0;
-    }
-    .nav-hamburger span {
-      display: block;
-      width: 22px; height: 1.5px;
-      background: var(--black);
-      border-radius: 2px;
-      transition: transform 0.22s ease, opacity 0.22s ease;
-      transform-origin: center;
-    }
-    .nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-    .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-    .nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-
-    /* ─── MOBILE DRAWER ─── */
-    .nav-drawer {
-      display: none;
-      position: fixed;
-      top: var(--nav-h); left: 0; right: 0;
-      background: rgba(255,255,255,0.98);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-      z-index: 199;
-      padding: 8px 0 20px;
-      transform: translateY(-8px);
-      opacity: 0;
-      pointer-events: none;
-      transition: transform 0.22s ease, opacity 0.22s ease;
-    }
-    .nav-drawer.open {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-    .nav-drawer ul {
-      list-style: none;
-      padding: 0 24px;
-    }
-    .nav-drawer ul li a {
-      display: block;
-      font-size: 15px; font-weight: 500;
-      color: var(--ink);
-      padding: 14px 0;
-      border-bottom: 1px solid var(--border);
-      letter-spacing: 0.01em;
-      transition: color 0.15s;
-    }
-    .nav-drawer ul li:last-child a { border-bottom: none; }
-    .nav-drawer ul li a:hover { color: var(--muted); }
-    .nav-drawer-actions {
-      display: flex; flex-direction: column; gap: 10px;
-      padding: 16px 24px 0;
-    }
-    .nav-drawer-actions .nav-btn {
-      text-align: center;
-      width: 100%;
-    }
-
-    /* ─── HERO ─── */
-    .hero {
-      padding-top: calc(var(--nav-h) + 80px);
-      padding-bottom: 100px;
-      padding-left: 36px; padding-right: 36px;
-      max-width: var(--max);
-      margin: 0 auto;
-    }
-
-    .hero-label {
-      font-family: var(--font-mono);
-      font-size: 11px; font-weight: 400;
-      letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 32px;
-      display: block;
-    }
-
-    .hero h1 {
-      font-size: clamp(38px, 6.5vw, 86px);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      color: var(--black);
-      max-width: 900px;
-    }
-
-    .hero h1 a {
-      color: var(--black);
-      text-decoration: underline;
-      text-decoration-color: var(--mid);
-      text-underline-offset: 6px;
-      transition: text-decoration-color 0.2s;
-    }
-    .hero h1 a:hover { text-decoration-color: var(--black); }
-
-    .hero-sub {
-      margin-top: 28px;
-      font-size: 17px; font-weight: 400;
-      color: var(--ink-light);
-      line-height: 1.65;
-      max-width: 560px;
-    }
-
-    .hero-actions {
-      margin-top: 44px;
-      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
-    }
-
-    .btn-pill-dark {
-      font-family: var(--font);
-      font-size: 14px; font-weight: 600;
-      letter-spacing: 0.02em;
-      padding: 13px 28px;
-      background: var(--black); color: #fff;
-      border: none; border-radius: 100px;
-      cursor: pointer;
-      transition: background 0.15s;
-      display: inline-block;
-    }
-    .btn-pill-dark:hover { background: #2a2a28; }
-
-    .btn-pill-ghost {
-      font-family: var(--font);
-      font-size: 14px; font-weight: 600;
-      letter-spacing: 0.02em;
-      padding: 13px 28px;
-      background: transparent; color: var(--ink);
-      border: 1.5px solid var(--border-mid);
-      border-radius: 100px;
-      cursor: pointer;
-      transition: border-color 0.15s;
-      display: inline-block;
-    }
-    .btn-pill-ghost:hover { border-color: var(--ink); }
-
-    /* ─── DIVIDER ─── */
-    .divider {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 0;
-    }
-
-    /* ─── SECTION SHARED ─── */
-    .section {
-      padding: 80px 36px;
-    }
-    .section-inner {
-      max-width: var(--max);
-      margin: 0 auto;
-    }
-
-    .section-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 10.5px; font-weight: 400;
-      letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 20px;
-      display: block;
-    }
-
-    .section-heading {
-      font-size: clamp(22px, 3vw, 36px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      color: var(--black);
-      margin-bottom: 40px;
-    }
-
-    /* ─── MISSION BAND ─── */
-    .mission-band {
-      background: var(--off-white);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 80px 36px;
-    }
-    .mission-inner {
-      max-width: var(--max); margin: 0 auto;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
-      align-items: start;
-    }
-    .mission-left h2 {
-      font-size: clamp(26px, 3.5vw, 46px);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.1;
-      color: var(--black);
-    }
-    .mission-right p {
-      font-size: 16px; color: var(--ink-light); line-height: 1.75;
-      margin-bottom: 20px;
-    }
-    .mission-link {
-      font-size: 14px; font-weight: 600;
-      color: var(--black);
-      display: inline-flex; align-items: center; gap: 6px;
-      border-bottom: 1.5px solid var(--black);
-      padding-bottom: 2px;
-      transition: opacity 0.15s;
-    }
-    .mission-link:hover { opacity: 0.6; }
-
-    /* ─── RELEASES ─── */
-    #releases { background: var(--white); }
-
-    .releases-list {
-      border-top: 1px solid var(--border);
-    }
-
-    .release-item {
-      display: grid;
-      grid-template-columns: 180px 1fr auto;
-      gap: 32px;
-      align-items: start;
-      padding: 40px 0;
-      border-bottom: 1px solid var(--border);
-      transition: background 0.15s;
-    }
-
-    .release-meta {
-      padding-top: 4px;
-    }
-    .release-date {
-      font-family: var(--font-mono);
-      font-size: 11px; color: var(--muted);
-      letter-spacing: 0.08em;
-      margin-bottom: 6px;
-    }
-    .release-tag {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 10px; font-weight: 400;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      padding: 3px 10px;
-      border: 1px solid var(--border-mid);
-      border-radius: 100px;
-      color: var(--muted);
-    }
-
-    .release-body h3 {
-      font-size: 20px; font-weight: 700;
-      letter-spacing: -0.015em;
-      color: var(--black);
-      margin-bottom: 10px;
-      line-height: 1.3;
-    }
-    .release-body p {
-      font-size: 14.5px; color: var(--ink-light); line-height: 1.65;
-      max-width: 600px;
-    }
-    .release-body .release-links {
-      margin-top: 20px;
-      display: flex; gap: 20px; flex-wrap: wrap;
-    }
-    .release-link {
-      font-size: 13px; font-weight: 600;
-      color: var(--black);
-      border-bottom: 1.5px solid currentColor;
-      padding-bottom: 1px;
-      transition: opacity 0.15s;
-    }
-    .release-link:hover { opacity: 0.55; }
-    .release-link.muted {
-      color: var(--muted);
-      border-color: var(--muted);
-    }
-
-    .release-arrow {
-      width: 36px; height: 36px;
-      border: 1.5px solid var(--border-mid);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-      transition: all 0.15s;
-      margin-top: 4px;
-    }
-    .release-item:hover .release-arrow {
-      background: var(--black); border-color: var(--black);
-    }
-    .release-item:hover .release-arrow svg { stroke: #fff; }
-
-    /* ─── MODELS GRID ─── */
-    #models { background: var(--off-white); }
-
-    .models-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1px;
-      background: var(--border-mid);
-      border: 1px solid var(--border-mid);
-      margin-top: 48px;
-    }
-
-    .model-tile {
-      background: var(--off-white);
-      padding: 36px 28px 32px;
-      display: flex; flex-direction: column;
-      gap: 16px;
-      transition: background 0.15s;
-      cursor: default;
-    }
-    .model-tile:hover { background: var(--light); }
-
-    .model-tier-label {
-      font-family: var(--font-mono);
-      font-size: 10px; font-weight: 400;
-      letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .model-tile-name {
-      font-family: var(--font-logo);
-      font-size: 22px; font-weight: 900;
-      letter-spacing: 0.06em;
-      color: var(--black);
-      line-height: 1;
-    }
-
-    .model-tile.flagship {
-      background: var(--black);
-    }
-    .model-tile.flagship:hover { background: #1e1e1c; }
-    .model-tile.flagship .model-tier-label { color: rgba(255,255,255,0.4); }
-    .model-tile.flagship .model-tile-name { color: #fff; }
-    .model-tile.flagship .model-tile-desc { color: rgba(255,255,255,0.6); }
-    .model-tile.flagship .model-tile-link { color: rgba(255,255,255,0.9); border-color: rgba(255,255,255,0.3); }
-
-    .model-tile-desc {
-      font-size: 13px; color: var(--ink-light); line-height: 1.6;
-      flex: 1;
-    }
-
-    .model-tile-link {
-      font-size: 12px; font-weight: 600;
-      color: var(--black);
-      border-bottom: 1.5px solid var(--border-mid);
-      padding-bottom: 1px;
-      align-self: flex-start;
-      transition: opacity 0.15s;
-    }
-    .model-tile-link:hover { opacity: 0.55; }
-
-    /* ─── RESEARCH CARDS ─── */
-    #research { background: var(--white); }
-
-    .research-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      margin-top: 48px;
-    }
-
-    .research-card {
-      background: var(--white);
-      padding: 36px 32px;
-      display: flex; flex-direction: column;
-      min-height: 240px;
-      transition: background 0.15s;
-    }
-    .research-card:hover { background: var(--off-white); }
-
-    .research-card-cat {
-      font-family: var(--font-mono);
-      font-size: 10px; font-weight: 400;
-      letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 20px;
-    }
-
-    .research-card h3 {
-      font-size: 17px; font-weight: 700;
-      color: var(--black);
-      letter-spacing: -0.01em;
-      line-height: 1.4;
-      flex: 1;
-    }
-
-    .research-card-arrow {
-      margin-top: 28px;
-      width: 32px; height: 32px;
-      border: 1.5px solid var(--border-mid);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      align-self: flex-start;
-      transition: all 0.15s;
-    }
-    .research-card:hover .research-card-arrow {
-      background: var(--black); border-color: var(--black);
-    }
-    .research-card:hover .research-card-arrow svg { stroke: #fff; }
-
-    /* ─── SAFETY BAND ─── */
-    .safety-band {
-      background: var(--black);
-      padding: 100px 36px;
-      text-align: center;
-    }
-    .safety-band-inner { max-width: 720px; margin: 0 auto; }
-    .safety-band h2 {
-      font-size: clamp(28px, 4vw, 52px);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
-      color: #fff;
-      margin-bottom: 24px;
-    }
-    .safety-band p {
-      font-size: 16px; color: rgba(255,255,255,0.55);
-      line-height: 1.7;
-      margin-bottom: 44px;
-    }
-    .btn-pill-white {
-      font-family: var(--font);
-      font-size: 14px; font-weight: 600;
-      letter-spacing: 0.02em;
-      padding: 13px 28px;
-      background: #fff; color: var(--black);
-      border: none; border-radius: 100px;
-      cursor: pointer;
-      transition: opacity 0.15s;
-      display: inline-block;
-    }
-    .btn-pill-white:hover { opacity: 0.85; }
-
-    /* ─── FOOTER ─── */
-    footer {
-      background: var(--off-white);
-      border-top: 1px solid var(--border);
-      padding: 72px 36px 48px;
-    }
-    .footer-inner { max-width: var(--max); margin: 0 auto; }
-
-    .footer-top {
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 80px;
-      padding-bottom: 56px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 40px;
-    }
-
-    .footer-logo { font-family: var(--font-logo); font-size: 13px; font-weight: 900; letter-spacing: 0.12em; color: var(--black); }
-    .footer-brand-sub {
-      font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.6; max-width: 160px;
-      font-family: var(--font-mono); font-weight: 300;
-    }
-
-    .footer-cols {
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px;
-    }
-
-    .footer-col h4 {
-      font-family: var(--font-mono);
-      font-size: 10px; font-weight: 400;
-      letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 11px; }
-    .footer-col a {
-      font-size: 13px; color: var(--ink-light);
-      transition: color 0.15s;
-    }
-    .footer-col a:hover { color: var(--black); }
-
-    .footer-bottom {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
-    }
-    .footer-copy {
-      font-family: var(--font-mono);
-      font-size: 11px; color: var(--muted); letter-spacing: 0.06em;
-    }
-    .footer-legal { display: flex; gap: 24px; }
-    .footer-legal a {
-      font-family: var(--font-mono);
-      font-size: 11px; color: var(--muted);
-      transition: color 0.15s;
-    }
-    .footer-legal a:hover { color: var(--black); }
-
-    /* ─── RESPONSIVE ─── */
-    @media (max-width: 1024px) {
-      .models-grid { grid-template-columns: repeat(2, 1fr); }
-      .research-grid { grid-template-columns: repeat(2, 1fr); }
-      .footer-cols { grid-template-columns: repeat(3, 1fr); }
-      .footer-top { grid-template-columns: 1fr; gap: 40px; }
-      .mission-inner { grid-template-columns: 1fr; gap: 40px; }
-    }
-
-    @media (max-width: 760px) {
-      nav { padding: 0 20px; }
-      .nav-links { display: none; }
-      .nav-right { display: none; }
-      .nav-hamburger { display: flex; }
-      .nav-drawer { display: block; }
-      .section { padding: 60px 20px; }
-      .hero { padding: 100px 20px 72px; }
-      .mission-band { padding: 60px 20px; }
-      .safety-band { padding: 72px 20px; }
-      footer { padding: 56px 20px 36px; }
-      .release-item { grid-template-columns: 1fr; gap: 16px; }
-      .release-arrow { display: none; }
-      .models-grid { grid-template-columns: 1fr; }
-      .research-grid { grid-template-columns: 1fr; }
-      .footer-cols { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      * { transition: none !important; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muxbite — Official Website</title>
+<meta name="description" content="Official website of MUXBITE — gamer, creator and builder. Find every official @muxbite handle.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Racing+Sans+One&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#ffffff;--card:#f4f4f4;--ink:#0a0a0a;--mut:#777777;--line:rgba(0,0,0,.14);--inv:#0a0a0a;--invt:#ffffff;
+--brand:'Magneto','Racing Sans One','Impact',sans-serif;--f:'Product Sans','Google Sans','Outfit',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000000;--card:#111111;--ink:#f5f5f5;--mut:#8a8a8a;--line:rgba(255,255,255,.16);--inv:#ffffff;--invt:#000000;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000000;--card:#111111;--ink:#f5f5f5;--mut:#8a8a8a;--line:rgba(255,255,255,.16);--inv:#ffffff;--invt:#000000;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .2s}
+body.inv{filter:invert(1)}
+a{color:inherit;text-decoration:none}
+#xp{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;background:var(--ink);z-index:300}
+nav{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-family:var(--brand);font-size:22px;letter-spacing:.04em}
+.links{display:flex;gap:24px;font-size:14px;font-weight:500}
+.links a{color:var(--mut);transition:color .15s}.links a:hover{color:var(--ink)}
+.ib{font:500 13px var(--f);background:none;color:var(--ink);border:1px solid var(--line);border-radius:100px;padding:7px 14px;cursor:pointer;transition:.15s}
+.ib:hover{background:var(--inv);color:var(--invt)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.hero{padding:90px 0 70px}
+.tag{font:500 12px var(--f);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:100px;padding:6px 14px;font:500 12px var(--f);color:var(--mut)}
+.badge i{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--inv);color:var(--invt);font-style:normal;font-size:10px}
+.hero h1{font-family:var(--brand);font-weight:400;font-size:clamp(52px,14vw,150px);line-height:1;letter-spacing:.02em;margin:22px 0 14px;cursor:pointer;user-select:none}
+.hero h1:hover{animation:gl .35s steps(2) 2}
+@keyframes gl{0%{text-shadow:4px 0 var(--mut),-4px 0 var(--mut)}50%{text-shadow:-4px 2px var(--mut),4px -2px var(--mut)}100%{text-shadow:none}}
+.role{font:500 clamp(17px,2.4vw,24px) var(--f);min-height:1.6em;color:var(--mut)}
+.role b{color:var(--ink);font-weight:600}.cur{animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{font:600 14px var(--f);padding:13px 26px;border-radius:100px;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer;transition:.15s;display:inline-block}
+.btn.p{background:var(--inv);border-color:var(--inv);color:var(--invt)}
+.btn:hover{transform:translateY(-2px);border-color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px}
+.stat{background:var(--bg);padding:22px}
+.stat b{font:400 clamp(26px,4.5vw,40px) var(--brand);display:block}
+.stat span{font:500 11px var(--f);color:var(--mut);letter-spacing:.1em;text-transform:uppercase}
+section{padding:70px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,4vw,42px);font-weight:700;letter-spacing:-.02em;margin:10px 0 28px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.about p{color:var(--mut);line-height:1.75;font-size:16px;margin-bottom:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{font:500 13px var(--f);padding:8px 16px;border-radius:100px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--inv);border-color:var(--inv);color:var(--invt)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;transition:transform .15s,border-color .15s}
+.card:hover{border-color:var(--ink)}
+.card .k{font:500 11px var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.card h3{font-size:20px;margin:10px 0 8px}.card p{font-size:14px;color:var(--mut);line-height:1.6}
+.card .h{font:500 12px var(--f);margin-top:16px}
+.card.hide{display:none}
+.clip{aspect-ratio:16/9;border-radius:8px;margin-bottom:14px;display:grid;place-items:center;font-size:30px;background:linear-gradient(135deg,var(--line),var(--card));border:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.h-card{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;transition:.15s}
+.h-card:hover{background:var(--inv);color:var(--invt);transform:translateY(-3px)}
+.h-card:hover small{color:inherit;opacity:.7}
+.ico{width:40px;height:40px;border-radius:10px;border:1px solid currentColor;display:grid;place-items:center;font:700 16px var(--f);flex-shrink:0;opacity:.9}
+.h-card b{display:block;font-size:15px}.h-card small{font-size:13px;color:var(--mut)}
+.arena{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;grid-template-columns:2fr 1fr;gap:20px}
+#pad{min-height:240px;border-radius:12px;display:grid;place-items:center;text-align:center;cursor:pointer;user-select:none;font:400 clamp(20px,3.2vw,30px) var(--brand);background:var(--bg);border:2px solid var(--line);padding:20px;transition:background .08s}
+#pad.wait{background:#555;color:#fff;border-color:#555}#pad.go{background:var(--inv);color:var(--invt);border-color:var(--inv)}
+.score{font:500 13px var(--f);line-height:2.1;color:var(--mut)}.score b{color:var(--ink);font-size:22px;display:block}
+.arena[hidden]{display:none}
+svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.15em}
+.ico svg.i{width:20px;height:20px}
+.sc{font:500 13px var(--f);padding:8px 16px;border-radius:100px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.sc.on{background:var(--inv);border-color:var(--inv);color:var(--invt)}
+.pc .art{aspect-ratio:1;border-radius:10px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;margin-bottom:14px}
+.pc .art svg.i{width:96px;height:96px;stroke-width:1.2}
+.pr{font-weight:700;font-size:18px;margin:2px 0 14px}
+.sz{display:flex;gap:6px;margin-bottom:14px}
+.sz button{flex:1;padding:7px 0;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);font:500 12px var(--f);cursor:pointer}
+.sz button.on{background:var(--inv);color:var(--invt);border-color:var(--inv)}
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.2s;z-index:350}
+#scrim.on{opacity:1;pointer-events:auto}
+#cart{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:360;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 20px) 20px calc(env(safe-area-inset-bottom,0px) + 20px)}
+#cart.on{transform:none}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:20px}
+#citems{flex:1;overflow-y:auto}
+.ci{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.ci .th{width:48px;height:48px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;flex-shrink:0}
+.ci .th svg.i{width:28px;height:28px}
+.ci .m{flex:1;font-size:14px}.ci small{color:var(--mut);display:block;margin-top:2px}
+.q{display:flex;align-items:center;gap:8px;font-size:14px}
+.q button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.cf{border-top:1px solid var(--line);padding-top:16px}
+.tot{display:flex;justify-content:space-between;font-size:18px;margin-bottom:14px}
+.cf small{display:block;margin-top:10px;color:var(--mut);font-size:12px;line-height:1.5}
+#race{display:block;width:100%;max-width:300px;height:auto;margin:0 auto;border-radius:12px;border:2px solid var(--line);touch-action:none;cursor:pointer;user-select:none}
+.clip svg.i{width:44px;height:44px;stroke-width:1.4;color:var(--mut)}
+.gt{font:500 13px var(--f);padding:8px 16px;border-radius:100px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.gt.on{background:var(--inv);border-color:var(--inv);color:var(--invt)}
+#field{position:relative;min-height:320px;border-radius:12px;border:2px solid var(--line);background:var(--bg);overflow:hidden;cursor:crosshair;touch-action:manipulation;user-select:none}
+#aimmsg{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;text-align:center;font:400 clamp(22px,3.4vw,32px) var(--brand);padding:20px;background:var(--bg)}
+#aimmsg small{font:500 13px var(--f);color:var(--mut)}
+.tgt{position:absolute;border-radius:50%;background:radial-gradient(circle,var(--bg) 0 18%,var(--ink) 19% 38%,var(--bg) 39% 58%,var(--ink) 59%);cursor:crosshair}
+footer{padding:44px 0 50px;border-top:1px solid var(--line);font:400 12px var(--f);color:var(--mut);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+footer .logo{color:var(--ink);font-size:18px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--inv);color:var(--invt);padding:10px 20px;border-radius:100px;font:600 13px var(--f);opacity:0;transition:.2s;z-index:400;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:760px){.links{display:none}.stats{grid-template-columns:repeat(2,1fr)}.arena,.about{grid-template-columns:1fr}nav{padding:12px 16px}.wrap{padding:0 16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-
-<!-- ─── NAV ─── -->
+<div id="xp"></div>
 <nav>
-  <div class="nav-inner">
-    <a class="logo" href="#">MUXBITE</a>
-    <ul class="nav-links">
-      <li><a href="#releases">Releases</a></li>
-      <li><a href="#models">Models</a></li>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#">Careers</a></li>
-    </ul>
-    <div class="nav-right">
-      <a class="nav-btn nav-btn-ghost" href="#">Log in</a>
-      <a class="nav-btn nav-btn-solid" href="muxbiteX.html">Try MUXBITE X</a>
-    </div>
-    <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-  </div>
+  <a class="logo" href="#top">Muxbite</a>
+  <div class="links"><a href="#about">About</a><a href="#games">Games</a><a href="#clips">Clips</a><a href="#play">Play</a><a href="#shop">Shop</a><a href="#handles">Handles</a></div>
+  <div style="display:flex;gap:8px"><button class="ib" id="cartbtn"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> Cart (<span id="cn">0</span>)</button><button class="ib" id="theme"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg> Theme</button></div>
 </nav>
 
-<!-- ─── MOBILE DRAWER ─── -->
-<div class="nav-drawer" id="nav-drawer" aria-hidden="true">
-  <ul>
-    <li><a href="#releases" class="drawer-link">Releases</a></li>
-    <li><a href="#models" class="drawer-link">Models</a></li>
-    <li><a href="#research" class="drawer-link">Research</a></li>
-    <li><a href="#about" class="drawer-link">About</a></li>
-    <li><a href="#" class="drawer-link">Careers</a></li>
-  </ul>
-  <div class="nav-drawer-actions">
-    <a class="nav-btn nav-btn-ghost" href="#">Log in</a>
-    <a class="nav-btn nav-btn-solid" href="#">Try MUXBITE X</a>
+<div class="wrap" id="top">
+  <div class="hero">
+    <span class="badge"><i><svg class="i" viewBox="0 0 24 24" style="stroke-width:3.5"><path d="M5 12l5 5 9-10"/></svg></i> Official website</span>
+    <h1 id="name" title="Click me">Muxbite</h1>
+    <div class="role">&gt; <b id="role"></b><span class="cur">▌</span></div>
+    <div class="btns">
+      <a class="btn p" href="#handles">Follow @muxbite</a>
+      <a class="btn" href="#play"><svg class="i" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg> Play</a>
+    </div>
+    <div class="stats" id="stats"></div>
   </div>
 </div>
+
+<section id="about"><div class="wrap">
+  <span class="tag">About</span><h2>Game hard. Create harder.</h2>
+  <div class="about">
+    <div>
+      <p>Muxbite is a gamer and content creator — clutch plays, highlights, behind-the-scenes and everything in between.</p>
+      <p>This is the official home of Muxbite. Every verified @muxbite handle lives below, so you always know which account is the real one.</p>
+    </div>
+    <div>
+      <p>Beyond games, Muxbite builds software and AI — an independent lab made from scratch, in public.</p>
+      <p>Business, collabs or sponsorships? Reach out on any official handle.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="games"><div class="wrap">
+  <span class="tag">Library</span><h2>What I play</h2>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="gamegrid"></div>
+</div></section>
+
+<section id="clips"><div class="wrap">
+  <span class="tag">Content</span><h2>Latest drops</h2>
+  <div class="grid" id="clipgrid"></div>
+</div></section>
+
+<section id="play"><div class="wrap">
+  <span class="tag">Mini game</span><h2>Mini games — beat my best</h2>
+  
+  <div class="arena" id="g-aim"><div id="field"><div id="aimmsg"><span>Aim Trainer</span><small>Hit as many targets as you can in 30s. Click to start.</small></div></div><div class="score"><b id="a-score">0</b>score<b id="a-time">30s</b>time left<b id="a-acc">—</b>accuracy<b id="a-best">—</b>best score</div></div>
+  <div class="arena" id="g-race" style="margin-top:20px"><div><canvas id="race" width="300" height="400"></canvas></div><div class="score"><b id="r-score">0</b>distance (m)<b id="r-best">—</b>best distance<b id="r-spd">1.0x</b>speed</div></div>
+  
+</div></section>
+
+<section id="shop"><div class="wrap">
+  <span class="tag">Official merch</span><h2>Muxbite shop</h2>
+  <div class="chips" id="shopchips"></div>
+  <div class="grid" id="shopgrid"></div>
+</div></section>
+
+<section id="handles"><div class="wrap">
+  <div class="hd"><div><span class="tag">Official handles</span><h2 style="margin-bottom:0">@muxbite everywhere</h2></div>
+  <button class="btn p" id="copy">Copy @muxbite</button></div>
+  <div class="grid" id="hgrid" style="margin-top:28px"></div>
+</div></section>
+
+<div class="wrap"><footer><span class="logo">Muxbite</span><span>© 2026 Muxbite · Official website</span><span>Psst — ↑↑↓↓←→←→BA</span></footer></div>
+<div id="scrim"></div>
+<aside id="cart" aria-label="Cart"><div class="ch"><b>Your cart</b><button class="ib" id="cclose">Close</button></div><div id="citems"></div><div class="cf"><div class="tot"><span>Total</span><b id="ctot">₹0</b></div><button class="btn p" id="checkout" style="width:100%">Checkout</button><small>Online payments aren’t live yet. Checkout copies your order so you can send it to @muxbite on any official handle.</small></div></aside>
+<div id="toast"></div>
 
 <script>
-  const hamburger = document.getElementById('hamburger');
-  const drawer = document.getElementById('nav-drawer');
+// ✏️ EDIT YOUR CONTENT HERE
+var GAMES=[
+ {n:'Valorant',t:'FPS',d:'Ranked grind, clutch rounds and aim practice.',h:'Main'},
+ {n:'Free Fire',t:'Mobile',d:'Squad pushes and rush plays on mobile.',h:'Daily'},
+ {n:'Minecraft',t:'Sandbox',d:'Survival worlds, builds and redstone nonsense.',h:'Chill'},
+ {n:'GTA V',t:'Open World',d:'Roleplay, chaos and cinematic clips.',h:'Weekend'},
+ {n:'Indie Gems',t:'Indie',d:'Small games, big vibes. Hidden picks.',h:'Always'}
+];
+var CLIPS=[{e:'target',t:'Insane 1v4 clutch',k:'Highlight'},{e:'film',t:'Setup tour & workflow',k:'Vlog'},{e:'code',t:'How I build my own AI',k:'Behind the scenes'}];
+var HANDLES=[
+ ['YouTube','youtube','https://www.youtube.com/@muxbite'],
+ ['Instagram','instagram','https://www.instagram.com/muxbite'],
+ ['X (Twitter)','x','https://x.com/muxbite'],
+ ['Twitch','twitch','https://www.twitch.tv/muxbite'],
+ ['TikTok','tiktok','https://www.tiktok.com/@muxbite'],
+ ['Facebook','facebook','https://www.facebook.com/muxbite'],
+ ['Threads','threads','https://www.threads.net/@muxbite'],
+ ['Telegram','telegram','https://t.me/muxbite'],
+ ['Reddit','reddit','https://www.reddit.com/user/muxbite'],
+ ['GitHub','github','https://github.com/muxbite'],
+ ['Discord','discord','#']
+];
+var STATS=[['Games',GAMES.length],['Clips',CLIPS.length],['Level',99],['Handles',HANDLES.length]];
+var ROLES=['gamer','creator','AI builder','solo founder','clutch merchant'];
 
-  hamburger.addEventListener('click', () => {
-    const isOpen = hamburger.classList.toggle('open');
-    drawer.classList.toggle('open', isOpen);
-    hamburger.setAttribute('aria-expanded', isOpen);
-    drawer.setAttribute('aria-hidden', !isOpen);
-    document.body.style.overflow = isOpen ? 'hidden' : '';
-  });
+var $=function(i){return document.getElementById(i)};
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1800)}
 
-  document.querySelectorAll('.drawer-link').forEach(link => {
-    link.addEventListener('click', () => {
-      hamburger.classList.remove('open');
-      drawer.classList.remove('open');
-      hamburger.setAttribute('aria-expanded', false);
-      drawer.setAttribute('aria-hidden', true);
-      document.body.style.overflow = '';
-    });
-  });
+// theme
+var root=document.documentElement,th=ls('mb-theme');if(th)root.dataset.theme=th;
+$('theme').onclick=function(){var dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;root.dataset.theme=dark?'light':'dark';ls('mb-theme',root.dataset.theme)};
+
+// icons
+var P={
+cap:'<path d="M3 15c0-5 4-9 9-9s9 4 9 9z"/><path d="M3 15c-1.500 0-1 3 1.500 3H15c3 0 5-1.500 5-3M12 6v3"/>',
+tee:'<path d="M8 3L3 7l3 4 2-1v11h8V10l2 1 3-4-5-4c-1 2-2.500 3-4 3S9 5 8 3z"/>',
+hoodie:'<path d="M8 3L3 8l2.500 4L8 10.500V21h8V10.500l2.500 1.500L21 8l-5-5c-.5 2-2 3.500-4 3.500S8.500 5 8 3z"/><path d="M12 7v5M10 21v-4h4v4"/>',
+mug:'<path d="M5 5h11v11a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 8h2a3 3 0 0 1 0 6h-2"/>',
+mousepad:'<rect x="2" y="6" width="20" height="12" rx="3"/><rect x="15" y="9" width="3" height="5" rx="1.5"/>',
+sticker:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M4 14c4 0 6 2 6 6"/>',
+tote:'<path d="M5 8h14l1 13H4z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/>',
+film:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 15h18M8 4v16M16 4v16"/>',
+code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+dot:'<circle cx="12" cy="12" r="5" fill="currentColor"/>',
+youtube:'<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/>',
+instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>',
+x:'<path d="M4 4l16 16M20 4L4 20"/>',
+twitch:'<path d="M4 3h17v11l-5 5h-4l-3 3v-3H4z"/><path d="M11 8v4M16 8v4"/>',
+tiktok:'<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.3 2.6 2 4.3 5 4.5"/>',
+facebook:'<path d="M14 21v-8h3l.5-3.5H14V7.5c0-1 .5-1.500 1.500-1.500H18V3h-3a4 4 0 0 0-4 4v2.500H8V13h3v8z"/>',
+threads:'<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>',
+telegram:'<path d="M21 4L3 11l5 2 2 6 3-4 5 4z"/><path d="M8 13l9-6"/>',
+reddit:'<circle cx="12" cy="14" r="7"/><circle cx="9.500" cy="13" r="1" fill="currentColor"/><circle cx="14.500" cy="13" r="1" fill="currentColor"/><path d="M9.500 16.500c1.500 1 3.500 1 5 0M12 7l1.500-4 4 1"/>',
+github:'<path d="M9 19c-4 1.200-4-2-6-2.500m12 5v-3.500c0-1 .1-1.400-.5-2 2.800-.3 5.500-1.400 5.500-6a4.600 4.600 0 0 0-1.300-3.200 4.200 4.200 0 0 0-.1-3.200s-1.100-.3-3.500 1.300a12 12 0 0 0-6.200 0C6.500 2.800 5.400 3.100 5.400 3.100a4.200 4.200 0 0 0-.1 3.200A4.600 4.600 0 0 0 4 9.500c0 4.600 2.700 5.700 5.500 6-.6.600-.6 1.200-.5 2V21"/>',
+discord:'<path d="M7 7c3-1.500 7-1.500 10 0 2 3 3 6.500 3 10-2 1.500-3.500 2-5 2l-1-2c-1 .3-3 .3-4 0l-1 2c-1.500 0-3-.5-5-2 0-3.500 1-7 3-10z"/><circle cx="9.500" cy="12.500" r="1" fill="currentColor"/><circle cx="14.500" cy="12.500" r="1" fill="currentColor"/>'};
+function ICON(n){return '<svg class="i" viewBox="0 0 24 24">'+(P[n]||'')+'</svg>'}
+
+// typewriter
+var ri=0,ci=0,del=false;
+(function tick(){var w=ROLES[ri];$('role').textContent=w.slice(0,ci);
+ if(!del&&ci===w.length){del=true;return setTimeout(tick,1300)}
+ if(del&&ci===0){del=false;ri=(ri+1)%ROLES.length}
+ ci+=del?-1:1;setTimeout(tick,del?40:85)})();
+
+// stats
+STATS.forEach(function(s){var d=document.createElement('div');d.className='stat';d.innerHTML='<b data-n="'+s[1]+'">0</b><span>'+s[0]+'</span>';$('stats').appendChild(d)});
+document.querySelectorAll('[data-n]').forEach(function(el){var n=+el.dataset.n,i=0,st=Math.max(1,Math.ceil(n/40));var t=setInterval(function(){i=Math.min(n,i+st);el.textContent=i;if(i>=n)clearInterval(t)},30)});
+
+// games + filter
+var types=['All'].concat(GAMES.map(function(g){return g.t}).filter(function(x,i,a){return a.indexOf(x)===i}));
+types.forEach(function(t,i){var b=document.createElement('button');b.className='chip'+(i?'':' on');b.textContent=t;
+ b.onclick=function(){document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});b.classList.add('on');
+  document.querySelectorAll('#gamegrid .card').forEach(function(c){c.classList.toggle('hide',t!=='All'&&c.dataset.t!==t)})};$('chips').appendChild(b)});
+GAMES.forEach(function(g){var c=document.createElement('div');c.className='card';c.dataset.t=g.t;
+ c.innerHTML='<span class="k">'+g.t+'</span><h3>'+g.n+'</h3><p>'+g.d+'</p><div class="h">'+ICON('dot')+' '+g.h+'</div>';$('gamegrid').appendChild(c)});
+CLIPS.forEach(function(g){var c=document.createElement('div');c.className='card';
+ c.innerHTML='<div class="clip">'+ICON(g.e)+'</div><span class="k">'+g.k+'</span><h3>'+g.t+'</h3>';$('clipgrid').appendChild(c)});
+
+// handles
+HANDLES.forEach(function(h){var a=document.createElement('a');a.className='h-card';a.href=h[2];if(h[2]!=='#'){a.target='_blank';a.rel='noopener'}
+ a.innerHTML='<span class="ico">'+ICON(h[1])+'</span><span><b>'+h[0]+'</b><small>@muxbite</small></span>';$('hgrid').appendChild(a)});
+$('copy').onclick=function(){var ok=function(){toast('@muxbite copied')};
+ try{navigator.clipboard.writeText('@muxbite').then(ok,function(){toast('@muxbite')})}catch(e){toast('@muxbite')}};
+
+// tilt
+document.querySelectorAll('#gamegrid .card,#clipgrid .card').forEach(function(c){
+ c.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(700px) rotateY('+x*10+'deg) rotateX('+-y*10+'deg) translateY(-3px)'});
+ c.addEventListener('pointerleave',function(){c.style.transform=''})});
+
+// XP bar
+addEventListener('scroll',function(){var h=document.documentElement;$('xp').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%'},{passive:true});
+
+
+
+// aim trainer
+var field=$('field'),msg=$('aimmsg'),aimOn=false,hits=0,shots=0,tl=30,tmr,aimBest=+ls('mb-aim')||0;
+if(aimBest)$('a-best').textContent=aimBest;
+function aimUI(){$('a-score').textContent=hits;$('a-time').textContent=tl+'s';$('a-acc').textContent=shots?Math.round(hits/shots*100)+'%':'—'}
+function spawn(){var o=field.querySelector('.tgt');if(o)o.remove();var s=Math.max(30,68-hits*1.3),w=field.clientWidth,h=field.clientHeight,t=document.createElement('div');t.className='tgt';t.style.cssText='width:'+s+'px;height:'+s+'px;left:'+Math.random()*(w-s)+'px;top:'+Math.random()*(h-s)+'px';t.onpointerdown=function(e){e.stopPropagation();if(!aimOn)return;hits++;shots++;aimUI();spawn()};field.appendChild(t)}
+function endAim(){aimOn=false;clearInterval(tmr);var o=field.querySelector('.tgt');if(o)o.remove();var acc=shots?Math.round(hits/shots*100):0;msg.style.display='grid';msg.innerHTML='<span>Score '+hits+'</span><small>'+acc+'% accuracy · click to play again</small>';if(hits>aimBest){aimBest=hits;ls('mb-aim',hits);$('a-best').textContent=hits;toast('New best: '+hits)}}
+function startAim(){hits=0;shots=0;tl=30;aimOn=true;msg.style.display='none';aimUI();spawn();tmr=setInterval(function(){tl--;aimUI();if(tl<=0)endAim()},1000)}
+field.onpointerdown=function(){if(!aimOn){startAim();return}shots++;aimUI()};
+
+
+// car race
+var cv=$('race'),cx=cv.getContext('2d'),W=300,H=400,LW=100,rOn=false,lane=1,px=150,cars=[],dist=0,spd=4,off=0,spawnT=0,rBest=+ls('mb-race')||0;
+if(rBest)$('r-best').textContent=rBest+' m';
+function cc(n){return getComputedStyle(root).getPropertyValue(n).trim()||'#888'}
+function car(x,y,c,bg){cx.fillStyle=c;cx.fillRect(x-14,y-24,28,48);cx.fillRect(x-18,y-18,4,12);cx.fillRect(x+14,y-18,4,12);cx.fillRect(x-18,y+8,4,12);cx.fillRect(x+14,y+8,4,12);cx.fillStyle=bg;cx.fillRect(x-10,y-12,20,10);cx.fillRect(x-10,y+8,20,6)}
+function rdraw(){var bg=cc('--bg'),ink=cc('--ink'),mut=cc('--mut');cx.fillStyle=bg;cx.fillRect(0,0,W,H);cx.fillStyle=mut;for(var i=1;i<3;i++)for(var y=-40+off%40;y<H;y+=40)cx.fillRect(i*LW-2,y,4,20);cars.forEach(function(c){car(c.x,c.y,mut,bg)});car(px,H-60,ink,bg)}
+function rmsg(a,b){var bg=cc('--bg'),ink=cc('--ink'),mut=cc('--mut');cx.globalAlpha=.85;cx.fillStyle=bg;cx.fillRect(0,0,W,H);cx.globalAlpha=1;cx.textAlign='center';cx.fillStyle=ink;cx.font="400 30px Magneto,'Racing Sans One',Impact,sans-serif";cx.fillText(a,W/2,H/2-8);cx.fillStyle=mut;cx.font="500 14px 'Product Sans','Google Sans',Outfit,sans-serif";cx.fillText(b,W/2,H/2+20)}
+function rui(){$('r-score').textContent=Math.floor(dist);$('r-spd').textContent=(spd/4).toFixed(1)+'x'}
+function rEnd(){rOn=false;rdraw();var d=Math.floor(dist);rmsg('Crashed!',d+' m · tap to race again');if(d>rBest){rBest=d;ls('mb-race',d);$('r-best').textContent=d+' m';toast('New best: '+d+' m')}rui()}
+function rloop(){if(!rOn)return;
+ px+=((lane+.5)*LW-px)*.3;spd=Math.min(14,4+dist/500);off+=spd;dist+=spd/8;
+ spawnT-=spd;if(spawnT<=0){cars.push({x:(Math.floor(Math.random()*3)+.5)*LW,y:-40});spawnT=Math.max(150,320-dist/6)*(.7+Math.random()*.6)}
+ for(var i=cars.length-1;i>=0;i--){var c=cars[i];c.y+=spd;if(c.y>H+50){cars.splice(i,1);continue}
+  if(Math.abs(c.x-px)<30&&Math.abs(c.y-(H-60))<46){return rEnd()}}
+ rdraw();rui();requestAnimationFrame(rloop)}
+function rStart(){cars=[];dist=0;spd=4;off=0;spawnT=200;lane=1;px=150;rOn=true;rui();requestAnimationFrame(rloop)}
+rdraw();rmsg('Car Race','Dodge traffic · ← → or tap the sides');
+cv.onpointerdown=function(e){if(!rOn){rStart();return}var r=cv.getBoundingClientRect();lane=e.clientX-r.left<r.width/2?Math.max(0,lane-1):Math.min(2,lane+1)};
+addEventListener('keydown',function(e){if(!rOn)return;var k=e.key;if(k==='ArrowLeft'||k==='a'){lane=Math.max(0,lane-1);e.preventDefault()}else if(k==='ArrowRight'||k==='d'){lane=Math.min(2,lane+1);e.preventDefault()}else if(k==='ArrowUp'||k==='ArrowDown')e.preventDefault()});
+
+// shop
+var SHOP=[
+ {id:'cap',n:'Muxbite Cap',c:'Apparel',p:499,i:'cap'},
+ {id:'tee',n:'Muxbite T-Shirt',c:'Apparel',p:699,i:'tee',s:1},
+ {id:'hood',n:'Muxbite Hoodie',c:'Apparel',p:1499,i:'hoodie',s:1},
+ {id:'pad',n:'Muxbite Mousepad XL',c:'Gaming',p:599,i:'mousepad'},
+ {id:'mug',n:'Muxbite Mug',c:'Accessories',p:349,i:'mug'},
+ {id:'stk',n:'Sticker Pack',c:'Accessories',p:149,i:'sticker'},
+ {id:'tote',n:'Muxbite Tote Bag',c:'Accessories',p:399,i:'tote'}
+];
+var cart=[],cur=function(n){return '₹'+n.toLocaleString('en-IN')};
+function fp(id){return SHOP.filter(function(x){return x.id===id})[0]}
+function oc(o){$('cart').classList.toggle('on',o);$('scrim').classList.toggle('on',o)}
+function rc(){var n=0,t=0,h='';cart.forEach(function(c,i){var p=fp(c.id);n+=c.q;t+=p.p*c.q;h+='<div class="ci"><span class="th">'+ICON(p.i)+'</span><div class="m"><b>'+p.n+'</b><small>'+(c.s?'Size '+c.s+' · ':'')+cur(p.p)+'</small></div><div class="q"><button data-i="'+i+'" data-d="-1">−</button>'+c.q+'<button data-i="'+i+'" data-d="1">+</button></div></div>'});
+ $('citems').innerHTML=h||'<p style="color:var(--mut);padding:20px 0">Your cart is empty.</p>';$('ctot').textContent=cur(t);$('cn').textContent=n}
+function add(id,s){var k=cart.filter(function(c){return c.id===id&&c.s===s})[0];if(k)k.q++;else cart.push({id:id,s:s,q:1});rc();toast('Added to cart')}
+['All','Apparel','Gaming','Accessories'].forEach(function(t,i){var b=document.createElement('button');b.className='sc'+(i?'':' on');b.textContent=t;b.onclick=function(){document.querySelectorAll('.sc').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('#shopgrid .card').forEach(function(c){c.classList.toggle('hide',t!=='All'&&c.dataset.t!==t)})};$('shopchips').appendChild(b)});
+SHOP.forEach(function(p){var c=document.createElement('div');c.className='card pc';c.dataset.t=p.c;var s=p.s?'M':'';
+ var sz=p.s?'<div class="sz">'+['S','M','L','XL'].map(function(x){return '<button data-s="'+x+'"'+(x==='M'?' class="on"':'')+'>'+x+'</button>'}).join('')+'</div>':'';
+ c.innerHTML='<div class="art">'+ICON(p.i)+'</div><span class="k">'+p.c+'</span><h3>'+p.n+'</h3><div class="pr">'+cur(p.p)+'</div>'+sz+'<button class="btn p" style="width:100%">Add to cart</button>';
+ c.onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.s){s=b.dataset.s;c.querySelectorAll('.sz button').forEach(function(x){x.classList.toggle('on',x===b)})}else add(p.id,s)};$('shopgrid').appendChild(c)});
+$('citems').onclick=function(e){var b=e.target.closest('button');if(!b)return;var c=cart[b.dataset.i];c.q+=+b.dataset.d;if(c.q<1)cart.splice(+b.dataset.i,1);rc()};
+$('cartbtn').onclick=function(){oc(true)};$('cclose').onclick=$('scrim').onclick=function(){oc(false)};
+addEventListener('keydown',function(e){if(e.key==='Escape')oc(false)});
+$('checkout').onclick=function(){if(!cart.length){toast('Your cart is empty');return}var t=0,l=cart.map(function(c){var p=fp(c.id);t+=p.p*c.q;return c.q+' x '+p.n+(c.s?' ('+c.s+')':'')}).join(', ');var txt='Muxbite order: '+l+' | Total '+cur(t);
+ try{navigator.clipboard.writeText(txt).then(function(){toast('Order copied — send it to @muxbite')},function(){toast('Send your order to @muxbite')})}catch(e){toast('Send your order to @muxbite')}};
+rc();
+
+// easter eggs
+$('name').onclick=function(){document.body.classList.toggle('inv')};
+var seq=[38,38,40,40,37,39,37,39,66,65],pos=0;
+addEventListener('keydown',function(e){pos=e.keyCode===seq[pos]?pos+1:0;if(pos===seq.length){pos=0;document.body.classList.toggle('inv');toast('Inverted mode')}});
 </script>
-
-<!-- ─── HERO ─── -->
-<div class="hero">
-  <span class="hero-label">AI Research &amp; Products</span>
-  <h1>AI <a href="#research">research</a> and <a href="#models">products</a> built for a multilingual world</h1>
-  <p class="hero-sub">
-    MUXBITE is an independent AI lab dedicated to training capable, safe, and accessible language models — without depending on anyone else's infrastructure.
-  </p>
-  <div class="hero-actions">
-    <a class="btn-pill-dark" href="#models">Explore our models</a>
-    <a class="btn-pill-ghost" href="#research">Read our research</a>
-  </div>
-</div>
-
-<hr class="divider" />
-
-<!-- ─── MISSION BAND ─── -->
-<div class="mission-band">
-  <div class="mission-inner">
-    <div class="mission-left">
-      <h2>MUXBITE is built on hard questions.</h2>
-    </div>
-    <div class="mission-right">
-      <p>We believe the next generation of AI should not be built by a handful of incumbents alone. Language models that serve billions of people should reflect the full diversity of human language — not just English.</p>
-      <p>We are asking what it takes to train frontier models as an independent lab, starting from the ground up, with limited resources and unlimited intent.</p>
-      <a class="mission-link" href="#about">
-        See how we work
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-    </div>
-  </div>
-</div>
-
-<!-- ─── RELEASES ─── -->
-<section class="section" id="releases">
-  <div class="section-inner">
-    <span class="section-eyebrow">Latest</span>
-    <h2 class="section-heading">Latest releases</h2>
-
-    <div class="releases-list">
-
-      <div class="release-item">
-        <div class="release-meta">
-          <div class="release-date">July 2026</div>
-          <span class="release-tag">Announcement</span>
-        </div>
-        <div class="release-body">
-          <h3>MB1 training begins — QLoRA on Mistral 7B</h3>
-          <p>The first MUXBITE model enters active training. MB1 is fine-tuned using QLoRA over Mistral 7B on a curated blend of 16,500 instruction-following, code, and reading comprehension examples.</p>
-          <div class="release-links">
-            <a class="release-link" href="#">Read announcement</a>
-            <a class="release-link muted" href="#">Model details</a>
-          </div>
-        </div>
-        <div class="release-arrow">
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="#1a1a18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-      </div>
-
-      <div class="release-item">
-        <div class="release-meta">
-          <div class="release-date">July 2026</div>
-          <span class="release-tag">Product</span>
-        </div>
-        <div class="release-body">
-          <h3>Introducing MUXBITE X — the flagship agent</h3>
-          <p>MUXBITE X is our autonomous agent platform: multi-step planning, tool use, and adaptive execution. Built on top of MB3, it goes beyond single-turn chat to handle complex, real-world tasks.</p>
-          <div class="release-links">
-            <a class="release-link" href="#">Read announcement</a>
-            <a class="release-link muted" href="#">Try MUXBITE X</a>
-          </div>
-        </div>
-        <div class="release-arrow">
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="#1a1a18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-      </div>
-
-      <div class="release-item">
-        <div class="release-meta">
-          <div class="release-date">June 2026</div>
-          <span class="release-tag">Research</span>
-        </div>
-        <div class="release-body">
-          <h3>MUXBITE model architecture — a first look</h3>
-          <p>An overview of the three-tier model family: MB1 (free), MB2 (pro), and MB3 (flagship). We outline our training philosophy, dataset strategy, and long-term roadmap toward proprietary model weights.</p>
-          <div class="release-links">
-            <a class="release-link" href="#">Read post</a>
-          </div>
-        </div>
-        <div class="release-arrow">
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="#1a1a18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<hr class="divider" />
-
-<!-- ─── MODELS ─── -->
-<section class="section" id="models">
-  <div class="section-inner">
-    <span class="section-eyebrow">Model family</span>
-    <h2 class="section-heading">Three models. One mission.</h2>
-
-    <div class="models-grid">
-
-      <div class="model-tile flagship">
-        <span class="model-tier-label">Flagship Agent</span>
-        <div class="model-tile-name">MUXBITE X</div>
-        <p class="model-tile-desc">Our autonomous agent platform. Multi-step task planning, tool use, and adaptive execution powered by MB3.</p>
-        <a class="model-tile-link" href="#">Try MUXBITE X</a>
-      </div>
-
-      <div class="model-tile">
-        <span class="model-tier-label">Tier 03 — Frontier</span>
-        <div class="model-tile-name">MB3</div>
-        <p class="model-tile-desc">Chain-of-thought reasoning, RLHF alignment, 128K context. The hardest problems, handled.</p>
-        <a class="model-tile-link" href="#">Waitlist</a>
-      </div>
-
-      <div class="model-tile">
-        <span class="model-tier-label">Tier 02 — Pro</span>
-        <div class="model-tile-name">MB2</div>
-        <p class="model-tile-desc">Extended context, stronger code generation, deeper reasoning. Built for developers at scale.</p>
-        <a class="model-tile-link" href="#">Details</a>
-      </div>
-
-      <div class="model-tile">
-        <span class="model-tier-label">Tier 01 — Free</span>
-        <div class="model-tile-name">MB1</div>
-        <p class="model-tile-desc">Fast, multilingual, and free. Fine-tuned on Mistral 7B via QLoRA. Available to everyone.</p>
-        <a class="model-tile-link" href="#">Try MB1</a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<hr class="divider" />
-
-<!-- ─── RESEARCH CARDS ─── -->
-<section class="section" id="research">
-  <div class="section-inner">
-    <span class="section-eyebrow">Work</span>
-    <h2 class="section-heading">At MUXBITE, we build AI to serve humanity's long-term well-being.</h2>
-
-    <div class="research-grid">
-
-      <a class="research-card" href="#">
-        <span class="research-card-cat">Safety</span>
-        <h3>Our approach to responsible model development</h3>
-        <div class="research-card-arrow">
-          <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="#1a1a18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-      </a>
-
-      <a class="research-card" href="#">
-        <span class="research-card-cat">Alignment Research</span>
-        <h3>MUXBITE's responsible scaling policy</h3>
-        <div class="research-card-arrow">
-          <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="#1a1a18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-      </a>
-
-      <a class="research-card" href="#">
-        <span class="research-card-cat">Education</span>
-        <h3>Building and learning with MUXBITE models</h3>
-        <div class="research-card-arrow">
-          <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="#1a1a18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-      </a>
-
-      <a class="research-card" href="#">
-        <span class="research-card-cat">Multilingual Research</span>
-        <h3>Language models for underrepresented languages</h3>
-        <div class="research-card-arrow">
-          <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="#1a1a18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-      </a>
-
-      <a class="research-card" href="#">
-        <span class="research-card-cat">Model Design</span>
-        <h3>The MUXBITE model card and evaluation framework</h3>
-        <div class="research-card-arrow">
-          <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="#1a1a18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-      </a>
-
-      <a class="research-card" href="#">
-        <span class="research-card-cat">Transparency</span>
-        <h3>Training data, methods, and our open commitments</h3>
-        <div class="research-card-arrow">
-          <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="#1a1a18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-      </a>
-
-    </div>
-  </div>
-</section>
-
-<!-- ─── SAFETY BAND ─── -->
-<div class="safety-band" id="about">
-  <div class="safety-band-inner">
-    <h2>We are not building the next feature. We are building the next foundation.</h2>
-    <p>MUXBITE is an independent AI research company. We own the full stack — from model weights to the interface — and intend to remain independent for as long as it takes to do this right.</p>
-    <a class="btn-pill-white" href="#">About MUXBITE</a>
-  </div>
-</div>
-
-<!-- ─── FOOTER ─── -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-top">
-      <div>
-        <div class="footer-logo">MUXBITE</div>
-        <p class="footer-brand-sub">Independent AI research. Built in India.</p>
-      </div>
-      <div class="footer-cols">
-        <div class="footer-col">
-          <h4>Products</h4>
-          <ul>
-            <li><a href="#">MB1 (Free)</a></li>
-            <li><a href="#">MB2 (Pro)</a></li>
-            <li><a href="#">MB3 (Flagship)</a></li>
-            <li><a href="#">MUXBITE X</a></li>
-            <li><a href="#">Pricing</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Models</h4>
-          <ul>
-            <li><a href="#">MB1</a></li>
-            <li><a href="#">MB2</a></li>
-            <li><a href="#">MB3</a></li>
-            <li><a href="#">Model cards</a></li>
-            <li><a href="#">API access</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Research</h4>
-          <ul>
-            <li><a href="#">Publications</a></li>
-            <li><a href="#">Safety</a></li>
-            <li><a href="#">Alignment</a></li>
-            <li><a href="#">Multilingual</a></li>
-            <li><a href="#">Transparency</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Developers</h4>
-          <ul>
-            <li><a href="#">API docs</a></li>
-            <li><a href="#">GitHub</a></li>
-            <li><a href="#">Changelog</a></li>
-            <li><a href="#">Status</a></li>
-            <li><a href="#">Console</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Company</h4>
-          <ul>
-            <li><a href="#">About</a></li>
-            <li><a href="#">Careers</a></li>
-            <li><a href="#">News</a></li>
-            <li><a href="#">Policy</a></li>
-            <li><a href="#">Contact</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span class="footer-copy">© 2026 MUXBITE. All rights reserved.</span>
-      <div class="footer-legal">
-        <a href="#">Privacy policy</a>
-        <a href="#">Terms of service</a>
-        <a href="#">Usage policy</a>
-      </div>
-    </div>
-  </div>
-</footer>
-
 </body>
 </html>
