@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Muxbite — Official Website | Gamer &amp; Creator</title>
 <link rel="icon" type="image/png" href="muxbite.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="muxbite.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Muxbite">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="description" content="Muxbite — the official website. Gamer, creator and builder. Gameplay clips, official merch and every official @muxbite social handle in one place.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Muxbite">
@@ -111,6 +117,8 @@ footer{padding:44px 0 50px;border-top:1px solid var(--line);font:400 12px var(--
 footer .logo{color:var(--ink);font-size:18px}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--inv);color:var(--invt);padding:10px 20px;border-radius:100px;font:600 13px var(--f);opacity:0;transition:.2s;z-index:400;pointer-events:none}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+#install[hidden]{display:none}
+@media (max-width:480px){.ib{padding:7px 10px;font-size:12px}nav{gap:6px}}
 @media (max-width:760px){.links{display:none}.stats{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}nav{padding:12px 16px}.wrap{padding:0 16px}}
 @media (max-width:760px){#shopgrid{grid-template-columns:repeat(2,1fr);gap:10px}.pc{padding:10px;border-radius:12px}.pc .art{margin-bottom:10px;border-radius:8px}.pc .art svg.i{width:52px;height:52px}.pc h3{font-size:14px;margin:6px 0 4px}.pc .k{font-size:9px}.pr{font-size:15px;margin:0 0 8px}.sz{gap:4px;margin-bottom:8px}.sz button{padding:5px 0;font-size:11px;border-radius:6px}.pc .btn{padding:9px 0;font-size:12px}}
 @media (max-width:760px){#hgrid{grid-template-columns:repeat(2,1fr);gap:10px}.h-card{padding:10px;gap:10px;border-radius:12px}.ico{width:32px;height:32px;border-radius:8px}.ico svg.i{width:16px;height:16px}.h-card b{font-size:13px}.h-card small{font-size:11px}}
@@ -122,7 +130,7 @@ footer .logo{color:var(--ink);font-size:18px}
 <nav>
   <a class="logo" href="#top">Muxbite</a>
   <div class="links"><a href="#about">About</a><a href="#games">Games</a><a href="#clips">Clips</a><a href="#shop">Shop</a><a href="#handles">Handles</a></div>
-  <div style="display:flex;gap:8px"><button class="ib" id="cartbtn"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> Cart (<span id="cn">0</span>)</button><button class="ib" id="theme"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg> Theme</button></div>
+  <div style="display:flex;gap:8px"><button class="ib" id="install" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg> Install</button><button class="ib" id="cartbtn"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> Cart (<span id="cn">0</span>)</button><button class="ib" id="theme"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg> Theme</button></div>
 </nav>
 
 <div class="wrap" id="top">
@@ -298,6 +306,14 @@ addEventListener('keydown',function(e){if(e.key==='Escape')oc(false)});
 $('checkout').onclick=function(){if(!cart.length){toast('Your cart is empty');return}var t=0,l=cart.map(function(c){var p=fp(c.id);t+=p.p*c.q;return c.q+' x '+p.n+(c.s?' ('+c.s+')':'')}).join(', ');var txt='Muxbite order: '+l+' | Total '+cur(t);
  try{navigator.clipboard.writeText(txt).then(function(){toast('Order copied — send it to @muxbite')},function(){toast('Send your order to @muxbite')})}catch(e){toast('Send your order to @muxbite')}};
 rc();
+
+// install app (PWA)
+var dip=null,ib=$('install'),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if('serviceWorker' in navigator&&/^https:|localhost/.test(location.protocol+location.hostname)){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();dip=e;if(!standalone)ib.hidden=false});
+addEventListener('appinstalled',function(){dip=null;ib.hidden=true;toast('Muxbite installed')});
+if(!standalone&&/iphone|ipad|ipod/i.test(navigator.userAgent))ib.hidden=false;
+ib.onclick=function(){if(dip){dip.prompt();dip.userChoice.then(function(){dip=null;ib.hidden=true})}else toast('Tap Share, then Add to Home Screen')};
 
 // easter eggs
 $('name').onclick=function(){document.body.classList.toggle('inv')};
