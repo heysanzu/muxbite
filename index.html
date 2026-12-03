@@ -55,7 +55,7 @@ nav{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-co
 .btn:hover{transform:translateY(-2px);border-color:var(--ink)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px}
 .stat{background:var(--bg);padding:22px}
-.stat b{font:400 clamp(26px,4.5vw,40px) var(--brand);display:block}
+.stat b{font:500 clamp(15px,2vw,18px) var(--f);display:block;margin-top:8px;overflow-wrap:anywhere}
 .stat span{font:500 11px var(--f);color:var(--mut);letter-spacing:.1em;text-transform:uppercase}
 section{padding:70px 0;border-top:1px solid var(--line)}
 h2,.card h3{font-family:var(--brand);font-weight:400;letter-spacing:.02em}
@@ -133,7 +133,12 @@ footer .logo{color:var(--ink);font-size:18px}
     <div class="btns">
       <a class="btn p" href="#handles">Follow @muxbite</a>
     </div>
-    <div class="stats" id="stats"></div>
+    <div class="stats">
+      <div class="stat"><span>Content</span><b>Gaming &amp; live streams</b></div>
+      <div class="stat"><span>Language</span><b>Hindi + English</b></div>
+      <div class="stat"><span>Plays</span><b>FPS · Battle Royale · Racing</b></div>
+      <div class="stat"><span>Business</span><b><a href="mailto:muxbite@gmail.com">muxbite@gmail.com</a></b></div>
+    </div>
   </div>
 </div>
 
@@ -199,7 +204,6 @@ var HANDLES=[
  ['Threads','threads','https://www.threads.net/@muxbite'],
  ['Discord','discord','#']
 ];
-var STATS=[['Games',GAMES.length],['Clips',CLIPS.length],['Level',99],['Handles',HANDLES.length]];
 var ROLES=['gamer','creator','AI builder','solo founder','clutch merchant'];
 
 var $=function(i){return document.getElementById(i)};
@@ -242,10 +246,6 @@ var ri=0,ci=0,del=false;
  if(!del&&ci===w.length){del=true;return setTimeout(tick,1300)}
  if(del&&ci===0){del=false;ri=(ri+1)%ROLES.length}
  ci+=del?-1:1;setTimeout(tick,del?40:85)})();
-
-// stats
-STATS.forEach(function(s){var d=document.createElement('div');d.className='stat';d.innerHTML='<b data-n="'+s[1]+'">0</b><span>'+s[0]+'</span>';$('stats').appendChild(d)});
-document.querySelectorAll('[data-n]').forEach(function(el){var n=+el.dataset.n,i=0,st=Math.max(1,Math.ceil(n/40));var t=setInterval(function(){i=Math.min(n,i+st);el.textContent=i;if(i>=n)clearInterval(t)},30)});
 
 // games + filter
 var types=['All'].concat(GAMES.map(function(g){return g.t}).filter(function(x,i,a){return a.indexOf(x)===i}));
