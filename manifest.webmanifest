@@ -1,0 +1,15 @@
+{
+  "name": "Muxbite — Official Website",
+  "short_name": "Muxbite",
+  "description": "Official Muxbite app: clips, merch and every official @muxbite handle.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "muxbite.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "muxbite.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
