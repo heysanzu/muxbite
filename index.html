@@ -1,324 +1,318 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Muxbite - Official Website | Gamer &amp; Creator</title>
+<script>document.documentElement.className='js'</script>
+<title>Muxbite — Gamer &amp; Developer | Official Website</title>
 <link rel="icon" type="image/png" href="muxbite.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="muxbite.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Muxbite">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="Muxbite — the official website. Gamer, creator and builder. Gameplay clips, official merch and every official @muxbite social handle in one place.">
+<meta name="description" content="Muxbite — gamer and developer. Gameplay videos, official merch and every official @muxbite handle.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Muxbite">
-<meta name="keywords" content="Muxbite, muxbite official, gamer, content creator, gaming clips, Muxbite merch, Muxbite shop">
+<meta name="keywords" content="Muxbite, gamer, developer, gaming videos, Muxbite merch">
 <meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://muxbite.com/">
+<meta property="og:url" content="https://muxbite.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Muxbite">
-<meta property="og:title" content="Muxbite — Official Website | Gamer &amp; Creator">
-<meta property="og:description" content="Gameplay clips, official merch and every official @muxbite handle.">
+<meta property="og:title" content="Muxbite — Gamer &amp; Developer">
+<meta property="og:description" content="Gameplay, code and merch. Official site of @muxbite.">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@muxbite">
 <meta name="twitter:title" content="Muxbite — Official Website">
-<meta name="twitter:description" content="Gamer and creator. Clips, merch and all official @muxbite handles.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Muxbite","alternateName":["MUXBITE","Muxbite Official"],"description":"Official website of Muxbite, a gamer and creator.","inLanguage":"en"},{"@type":"Person","name":"Muxbite","alternateName":"@muxbite","description":"Gamer, content creator and builder.","sameAs":["https://www.facebook.com/muxbite","https://www.instagram.com/muxbite","https://x.com/muxbite","https://www.youtube.com/@muxbite","https://www.threads.net/@muxbite"]}]}</script>
+<meta name="twitter:description" content="Gamer and developer. All official @muxbite handles.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Muxbite","alternateName":"MUXBITE","url":"https://muxbite.com","inLanguage":"en"},{"@type":"Person","name":"Muxbite","url":"https://muxbite.com","description":"Gamer and developer.","email":"muxbite@gmail.com","sameAs":["https://www.facebook.com/muxbite","https://www.instagram.com/muxbite","https://x.com/muxbite","https://www.youtube.com/@muxbite","https://www.threads.net/@muxbite"]}]}</script>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Racing+Sans+One&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:'Magneto';src:url('https://raw.githubusercontent.com/heysanzu/sanzu/main/fonts/magento.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Magneto';src:url('https://raw.githubusercontent.com/heysanzu/sanzu/main/fonts/magento.ttf') format('truetype');font-display:swap}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#ffffff;--card:#f2f2f2;--hov:#e5e5e5;--ink:#0f0f0f;--mut:#606060;--line:rgba(0,0,0,.1);--inv:#0f0f0f;--invt:#ffffff;--red:#ff0000;color-scheme:light;
---brand:'Magneto','Racing Sans One','Impact',sans-serif;--f:'Roboto','Product Sans','Google Sans',system-ui,sans-serif;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-:root[data-theme="dark"]{--bg:#0f0f0f;--card:#272727;--hov:#3f3f3f;--ink:#f1f1f1;--mut:#aaaaaa;--line:rgba(255,255,255,.12);--inv:#f1f1f1;--invt:#0f0f0f;color-scheme:dark}
-html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
-body{background:var(--bg);color:var(--ink);font-family:var(--f);overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .2s}
-body.inv{filter:invert(1)}
-a{color:inherit;text-decoration:none}
-#xp{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;background:var(--red);z-index:300}
-nav{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.logo{font-family:var(--brand);font-size:22px;letter-spacing:.04em}
-.links{display:flex;gap:24px;font-size:14px;font-weight:500}
-.links a{color:var(--mut);transition:color .15s}.links a:hover{color:var(--ink)}
-.ib{font:500 13px var(--f);background:none;color:var(--ink);border:1px solid var(--line);border-radius:100px;padding:7px 14px;cursor:pointer;transition:.15s}
-.ib:hover{background:var(--inv);color:var(--invt)}
-.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
-.hero{padding:90px 0 70px}
-.tag{font:500 12px var(--f);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
-.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:100px;padding:6px 14px;font:500 12px var(--f);color:var(--mut)}
-.badge i{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-size:10px}
-.hero h1{font-family:var(--brand);font-weight:400;font-size:clamp(52px,14vw,150px);line-height:1;letter-spacing:.02em;margin:22px 0 14px;cursor:pointer;user-select:none}
-.hero h1:hover{animation:gl .35s steps(2) 2}
-@keyframes gl{0%{text-shadow:4px 0 var(--mut),-4px 0 var(--mut)}50%{text-shadow:-4px 2px var(--mut),4px -2px var(--mut)}100%{text-shadow:none}}
-.role{font:500 clamp(17px,2.4vw,24px) var(--f);min-height:1.6em;color:var(--mut)}
-.role b{color:var(--ink);font-weight:600}.cur{animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.btn{font:600 14px var(--f);padding:13px 26px;border-radius:100px;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer;transition:.15s;display:inline-block}
-.btn.p{background:var(--inv);border-color:var(--inv);color:var(--invt)}
-.btn:hover{transform:translateY(-2px);border-color:var(--ink)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px}
-.stat{background:var(--bg);padding:22px}
-.stat b{font:500 clamp(15px,2vw,18px) var(--f);display:block;margin-top:8px;overflow-wrap:anywhere}
-.stat span{font:500 11px var(--f);color:var(--mut);letter-spacing:.1em;text-transform:uppercase}
-section{padding:70px 0;border-top:1px solid var(--line)}
-h2,.card h3{font-family:var(--brand);font-weight:400;letter-spacing:.02em}
-h2{font-size:clamp(26px,4vw,42px);margin:10px 0 28px}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-.about p{color:var(--mut);line-height:1.75;font-size:16px;margin-bottom:16px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
-.chip{font:500 13px var(--f);padding:8px 16px;border-radius:100px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
-.chip.on{background:var(--inv);border-color:var(--inv);color:var(--invt)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid transparent;border-radius:14px;padding:22px;transition:transform .15s,background .15s}
-.card:hover{background:var(--hov)}
-.card .k{font:500 11px var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-.card h3{font-size:20px;margin:10px 0 8px}.card p{font-size:14px;color:var(--mut);line-height:1.6}
-.card .h{font:500 12px var(--f);margin-top:16px}
-.card.hide{display:none}
-.clip{aspect-ratio:16/9;border-radius:8px;margin-bottom:14px;display:grid;place-items:center;font-size:30px;background:linear-gradient(135deg,var(--line),var(--card));border:1px solid var(--line)}
-.vid{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--card);margin-bottom:16px}
-.vid iframe{width:100%;height:100%;border:0;display:block}
-.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.h-card{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid transparent;border-radius:14px;padding:18px;transition:.15s}
-.h-card:hover{background:var(--red);color:#fff;transform:translateY(-3px)}
-.h-card:hover small{color:inherit;opacity:.7}
-.ico{width:40px;height:40px;border-radius:10px;border:1px solid currentColor;display:grid;place-items:center;font:700 16px var(--f);flex-shrink:0;opacity:.9}
-.h-card b{display:block;font-size:15px}.h-card small{font-size:13px;color:var(--mut)}
+:root{--bg:#fff;--card:#f2f2f2;--ink:#0b0b0b;--mut:#666;--line:rgba(0,0,0,.14);--invt:#fff;--g:#4A8522;--b:#1D4999;--a:#D29500;color-scheme:light;--brand:'Magneto','Racing Sans One',Impact,sans-serif;--f:'Roboto','Product Sans',system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=dark]{--bg:#0a0a0a;--card:#171717;--ink:#f2f2f2;--mut:#a0a0a0;--line:rgba(255,255,255,.16);--invt:#0a0a0a;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.inv{filter:invert(1)}a{color:inherit;text-decoration:none}
 svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.15em}
-.ico svg.i{width:20px;height:20px}
-.sc{font:500 13px var(--f);padding:8px 16px;border-radius:100px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
-.sc.on{background:var(--inv);border-color:var(--inv);color:var(--invt)}
-.pc .art{aspect-ratio:1;border-radius:10px;background:var(--bg);border:1px solid transparent;display:grid;place-items:center;margin-bottom:14px}
-.pc .art svg.i{width:96px;height:96px;stroke-width:1.2}
-.pr{font-weight:700;font-size:18px;margin:2px 0 14px}
-.sz{display:flex;gap:6px;margin-bottom:14px}
-.sz button{flex:1;padding:7px 0;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);font:500 12px var(--f);cursor:pointer}
-.sz button.on{background:var(--inv);color:var(--invt);border-color:var(--inv)}
-#scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.2s;z-index:350}
-#scrim.on{opacity:1;pointer-events:auto}
-#cart{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:360;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 20px) 20px calc(env(safe-area-inset-bottom,0px) + 20px)}
-#cart.on{transform:none}
-.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:20px}
-#citems{flex:1;overflow-y:auto}
-.ci{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.ci .th{width:48px;height:48px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;flex-shrink:0}
-.ci .th svg.i{width:28px;height:28px}
-.ci .m{flex:1;font-size:14px}.ci small{color:var(--mut);display:block;margin-top:2px}
-.q{display:flex;align-items:center;gap:8px;font-size:14px}
-.q button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
-.cf{border-top:1px solid var(--line);padding-top:16px}
-.tot{display:flex;justify-content:space-between;font-size:18px;margin-bottom:14px}
-.cf small{display:block;margin-top:10px;color:var(--mut);font-size:12px;line-height:1.5}
-.clip svg.i{width:44px;height:44px;stroke-width:1.4;color:var(--mut)}
-footer{padding:44px 0 50px;border-top:1px solid var(--line);font:400 12px var(--f);color:var(--mut);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
-footer .logo{color:var(--ink);font-size:18px}
-#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--inv);color:var(--invt);padding:10px 20px;border-radius:100px;font:600 13px var(--f);opacity:0;transition:.2s;z-index:400;pointer-events:none}
-#toast.on{opacity:1;transform:translate(-50%,0)}
+#xp{position:fixed;top:0;left:0;height:4px;width:0;background:var(--g);z-index:300}
+nav{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 24px;background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{font-family:var(--brand);font-size:24px}
+.links{display:flex;gap:22px;font-size:14px;font-weight:700}.links a:hover{text-decoration:underline;text-underline-offset:5px}
+.ib{font:500 13px var(--f);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 12px;cursor:pointer;transition:border-color .15s,transform .1s}
+.ib:hover{border-color:var(--ink)}.ib:active{transform:scale(.96)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:500 15px var(--f);padding:13px 24px;border-radius:12px;border:0;background:var(--ink);color:var(--invt);cursor:pointer;transition:opacity .15s,transform .1s}
+.btn:hover{opacity:.88}.btn:active{transform:scale(.97)}
+.btn.g{background:var(--g);color:#fff}.btn.b{background:var(--b);color:#fff}.btn.a{background:var(--a);color:#000}
+.hero{padding:72px 0 56px}
+.tag{font:700 12px var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.hero h1{font-family:var(--brand);font-weight:400;font-size:clamp(64px,17vw,210px);line-height:.95;margin:14px 0 22px;cursor:pointer;user-select:none;letter-spacing:.01em}
+.lead{font-size:clamp(20px,2.6vw,28px);line-height:1.45;max-width:640px}.qm{color:var(--g);font-weight:700}.sub{margin-top:12px;color:var(--mut)}
+.role{font:500 16px var(--f);margin-top:14px;color:var(--mut)}.role b{color:var(--ink)}.cur{animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.btns{display:flex;gap:16px;flex-wrap:wrap;margin-top:32px;align-items:center}.mk2{position:relative;display:inline-block;margin-left:6px;line-height:0}.mk2 img{height:34px;width:auto;display:block}.mk2 i{position:absolute;top:0;bottom:0}.mark .k{fill:var(--ink)}.mark text{fill:#fff;font-family:Magneto,'Racing Sans One',Impact,sans-serif;font-size:22px;text-anchor:middle}.mark .k+text{fill:var(--bg)}.mark text.dk{fill:#000}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:48px}
+.stat{padding:16px 18px;border-right:1px solid var(--line)}.stat:last-child{border:0}.stat span{font:700 11px var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.stat b{display:block;margin-top:6px;font:500 15px var(--f);overflow-wrap:anywhere}
+.tick{background:var(--bg);color:var(--ink);overflow:hidden;white-space:nowrap;border-block:1px solid var(--line)}
+.tick div{display:inline-block;padding:12px 0;font:400 clamp(20px,3vw,30px) var(--brand);animation:mq 28s linear infinite}.tick:hover div{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:72px 0}
+h2{font-family:var(--brand);font-weight:400;font-size:clamp(30px,5vw,56px);margin:0 0 28px;line-height:1}h2 small{font:700 14px var(--f);color:var(--mut);margin-right:10px;vertical-align:middle}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:48px 1fr auto 100px;gap:12px;align-items:center;padding:18px 12px;border-bottom:1px solid var(--line);transition:background .15s,color .15s,padding .15s}
+.row:hover{background:var(--card);padding-left:22px}.row b{font:400 clamp(22px,3.4vw,34px) var(--brand)}.row .n{color:var(--mut);font-weight:700}.row .gn{font-size:13px;color:var(--mut)}.row .w{display:flex;gap:6px;align-items:center;justify-content:flex-end;font-weight:700;font-size:14px}.row:hover .w{color:var(--g)}
+.hub{display:grid;grid-template-columns:3fr 2fr;gap:28px;align-items:start}
+.vid{aspect-ratio:16/9;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}.vid iframe{width:100%;height:100%;border:0;display:block}
+.hg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{--ac:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--ac)}
+.hc{flex-direction:row;align-items:center;gap:10px;padding:12px}.hc svg{width:22px;height:22px;flex-shrink:0;color:var(--mut);transition:color .15s}.hc:hover svg{color:var(--ac)}.hc b{font-size:14px}.hc small{display:block;color:var(--mut);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.card h3{font:400 20px var(--brand)}.card p{font-size:15px;line-height:1.55;flex:1}
+.thm{aspect-ratio:4/3;background:var(--card);border:0;border-radius:10px;display:grid;place-items:center}.thm svg{width:64px;height:64px;stroke-width:1.3}.thm{overflow:hidden}.thm img{width:100%;height:100%;object-fit:contain;display:block;padding:6px}.thm svg.mk{width:100%;height:100%}
+.bdg{align-self:flex-start;font:700 11px var(--f);letter-spacing:.1em;text-transform:uppercase;background:var(--ac);color:#000;padding:3px 8px;border-radius:4px}
+.pr{font-weight:700;font-size:18px}.sz{display:flex;gap:6px}.sz button{flex:1;padding:5px 0;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);font:700 12px var(--f);cursor:pointer}.sz .on{background:var(--ink);color:var(--invt)}
+.scr{display:flex;gap:22px;overflow-x:auto;padding:6px 8px 22px 2px;scrollbar-width:none;cursor:grab;scroll-behavior:auto}.scr::-webkit-scrollbar{display:none}
+.rc{flex:0 0 min(330px,82vw)}.stars{color:var(--a);letter-spacing:3px;font-size:16px}.rc small{color:var(--mut)}
+.ctl{display:flex;gap:10px;justify-content:flex-end;margin-bottom:14px}.ctl .ib{width:42px;height:42px;padding:0;display:grid;place-items:center}
+.fq{border-bottom:1px solid var(--line)}#fqs{border-top:1px solid var(--line)}
+.fq>button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:0;color:var(--ink);font:700 18px var(--f);padding:20px 0;cursor:pointer;text-align:left}
+.fq>button:focus-visible,.scr:focus-visible,.row:focus-visible{outline:3px solid var(--b);outline-offset:3px}.fq .pl{transition:transform .25s,color .25s;flex-shrink:0}.fq.open .pl{transform:rotate(45deg);color:var(--g)}
+.fa{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}.fq.open .fa{grid-template-rows:1fr}.fa>div{overflow:hidden}.fa p{line-height:1.7;padding-bottom:20px;max-width:700px;color:var(--mut)}
+.cta{background:var(--card);color:var(--ink);border-radius:20px;padding:44px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}.cta h2{margin:0 0 10px}.cta p{opacity:.75;max-width:440px;line-height:1.6}
+
+footer{padding:36px 0 48px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mut)}footer .logo{color:var(--ink)}footer a{margin-right:16px;font-weight:700;color:var(--ink)}footer a:hover{text-decoration:underline}
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.2s;z-index:350}#scrim.on{opacity:1;pointer-events:auto}
+#cart{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:360;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;padding:20px}#cart.on{transform:none}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}#citems{flex:1;overflow-y:auto}
+.ci{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}.ci .m{flex:1}.ci small{display:block;color:var(--mut)}.q{display:flex;align-items:center;gap:8px}
+.q button{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font-weight:700}
+.cf{border-top:1px solid var(--line);padding-top:16px}.tot{display:flex;justify-content:space-between;font-size:18px;margin-bottom:14px}.cf small{display:block;margin-top:10px;color:var(--mut);font-size:12px;line-height:1.5}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--invt);padding:10px 20px;border-radius:6px;font:700 13px var(--f);opacity:0;transition:.2s;z-index:400;pointer-events:none}#toast.on{opacity:1;transform:translate(-50%,0)}
 #install[hidden]{display:none}
-@media (max-width:480px){.ib{padding:7px 10px;font-size:12px}nav{gap:6px}}
-@media (max-width:760px){.links{display:none}.stats{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}nav{padding:12px 16px}.wrap{padding:0 16px}}
-@media (max-width:760px){#shopgrid{grid-template-columns:repeat(2,1fr);gap:10px}.pc{padding:10px;border-radius:12px}.pc .art{margin-bottom:10px;border-radius:8px}.pc .art svg.i{width:52px;height:52px}.pc h3{font-size:14px;margin:6px 0 4px}.pc .k{font-size:9px}.pr{font-size:15px;margin:0 0 8px}.sz{gap:4px;margin-bottom:8px}.sz button{padding:5px 0;font-size:11px;border-radius:6px}.pc .btn{padding:9px 0;font-size:12px}}
-@media (max-width:760px){#hgrid{grid-template-columns:repeat(2,1fr);gap:10px}.h-card{padding:10px;gap:10px;border-radius:12px}.ico{width:32px;height:32px;border-radius:8px}.ico svg.i{width:16px;height:16px}.h-card b{font-size:13px}.h-card small{font-size:11px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease;transition-delay:calc(var(--d,0)*70ms)}.js .rv.in{opacity:1;transform:none}
+@media (max-width:860px){.hub{grid-template-columns:1fr}}
+@media (max-width:760px){.links{display:none}.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}nav{padding:10px 14px}.wrap{padding:0 16px}.cta{padding:28px 20px}.ib{padding:6px 9px;font-size:12px}.row{grid-template-columns:34px 1fr 80px}.row .gn{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+
+*{-webkit-tap-highlight-color:transparent}html{overscroll-behavior-y:none}a,button{touch-action:manipulation}
+#splash{position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .5s}#splash.out{opacity:0;pointer-events:none}html:not(.js) #splash{display:none}
+#splash img{height:84px;width:auto;animation:pop .7s cubic-bezier(.2,.9,.3,1.2) both}#splash .wm{font:400 44px var(--brand);animation:rise .7s .15s both}
+#splash .ld{width:120px;height:3px;border-radius:3px;background:var(--line);overflow:hidden}#splash .ld i{display:block;height:100%;width:0;background:var(--g);animation:ld 1.4s ease-out forwards}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}@keyframes rise{from{opacity:0;transform:translateY(12px)}}@keyframes ld{to{width:100%}}
+#tab{display:none}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:360;background:var(--bg);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .28s;max-width:520px;margin:0 auto}#sheet.on{transform:none}
+#sheet .grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 8px}
+#sheet a,#sheet button{display:flex;justify-content:space-between;width:100%;padding:16px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:500 16px var(--f);text-align:left;cursor:pointer}#sheet>:last-child{border:0}
+@media (max-width:760px){
+#tab{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:250;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+#tab a,#tab button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:var(--mut);font:500 11px var(--f);padding:6px 0;border-radius:12px;cursor:pointer;position:relative;transition:color .15s,transform .1s}
+#tab a:active,#tab button:active{transform:scale(.92)}#tab svg{width:22px;height:22px}#tab .on{color:var(--ink)}
+#tab .on::before{content:"";position:absolute;top:-7px;width:24px;height:3px;border-radius:3px;background:var(--g)}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}#toast{bottom:calc(86px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:760px){#sgrid{grid-template-columns:repeat(2,1fr);gap:10px}#sgrid .card{padding:10px;border-radius:12px;gap:6px}#sgrid .thm{aspect-ratio:1;border-radius:8px}#sgrid .card h3{font-size:14px}#sgrid .pr{font-size:15px}#sgrid .bdg{font-size:9px;padding:2px 6px}#sgrid .sz{gap:4px}#sgrid .sz button{padding:4px 0;font-size:11px}#sgrid .btn{padding:9px 0;font-size:12px;border-radius:10px}}
+.feed h3{font:400 clamp(22px,3vw,30px) var(--brand);margin:48px 0 16px}.ftabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.ftab{display:inline-flex;align-items:center;gap:7px;font:500 13px var(--f);padding:8px 16px;border-radius:100px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;transition:background .15s,color .15s}.ftab.on{background:var(--ink);color:var(--invt);border-color:var(--ink)}
+.fpane{min-height:120px;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:14px}.fpane iframe{width:100%;max-width:500px;border:0;border-radius:10px;min-height:420px;background:var(--card)}
 </style>
 </head>
 <body>
+<div id="splash"><img id="spimg" alt=""><div class="wm">Muxbite</div><div class="ld"><i></i></div></div>
 <div id="xp"></div>
 <nav>
   <a class="logo" href="#top">Muxbite</a>
-  <div class="links"><a href="#about">About</a><a href="#games">Games</a><a href="#clips">Clips</a><a href="#shop">Shop</a><a href="#handles">Handles</a></div>
-  <div style="display:flex;gap:8px"><button class="ib" id="install" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg> Install</button><button class="ib" id="cartbtn"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> Cart (<span id="cn">0</span>)</button><button class="ib" id="theme"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg> Theme</button></div>
+  <div class="links"><a href="#games">Games</a><a href="#watch">Watch</a><a href="#shop">Shop</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+  <div style="display:flex;gap:8px"><button class="ib" id="install" hidden></button><button class="ib" id="cartbtn"></button><button class="ib" id="theme"></button></div>
 </nav>
 
-<div class="wrap" id="top">
-  <div class="hero">
-    <span class="badge"><i><svg class="i" viewBox="0 0 24 24" style="stroke-width:3.5"><path d="M5 12l5 5 9-10"/></svg></i> Official website</span>
-    <h1 id="name" title="Click me">Muxbite</h1>
-    <div class="role">&gt; <b id="role"></b><span class="cur">▌</span></div>
-    <div class="btns">
-      <a class="btn p" href="#handles">Follow @muxbite</a>
-    </div>
-    <div class="stats">
-      <div class="stat"><span>Content</span><b>Gaming &amp; live streams</b></div>
-      <div class="stat"><span>Language</span><b>Hindi + English</b></div>
-      <div class="stat"><span>Plays</span><b>FPS · Battle Royale · Racing</b></div>
-      <div class="stat"><span>Business</span><b><a href="mailto:muxbite@gmail.com">muxbite@gmail.com</a></b></div>
-    </div>
+<header class="hero" id="top"><div class="wrap">
+  
+  <h1 id="name" title="Click me">Muxbite</h1>
+  <p class="lead"><span class="qm">“</span>Create without limits.<br>Play hard, Rep what you build.<span class="qm">”</span></p>
+  
+  <div class="role">&gt; <b id="role"></b><span class="cur">▌</span></div>
+  <div class="btns">
+    <a class="btn g" id="c1" href="https://www.youtube.com/@muxbite" target="_blank" rel="noopener"></a>
+    <a class="btn b" id="c2" href="#contact"></a>
+    <span class="mk2"><img src="data:image/png;base64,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" alt="Muxbite Z, Muxbite Y, Muxbite X and Muxbite logo" width="114" height="56"><i style="left:0;width:16%" title="Muxbite Z"></i><i style="left:16%;width:20%" title="Muxbite Y"></i><i style="left:36%;width:16%" title="Muxbite X"></i><i style="left:52%;width:48%" title="Muxbite"></i></span>
   </div>
-</div>
+  <div class="stats">
+    <div class="stat"><span>Plays</span><b>FPS · Battle Royale · Racing</b></div>
+    <div class="stat"><span>Content</span><b>Gaming &amp; tech</b></div>
+    <div class="stat"><span>Language</span><b>Hindi + English</b></div>
+    <div class="stat"><span>Business</span><b><a href="mailto:muxbite@gmail.com">muxbite@gmail.com</a></b></div>
+  </div>
+</div></header>
 
-<section id="about"><div class="wrap">
-  <span class="tag">About</span><h2>Game hard. Create harder.</h2>
-  <div class="about">
-    <div>
-      <p>Muxbite is a gamer and content creator — clutch plays, highlights, behind-the-scenes and everything in between.</p>
-      <p>This is the official home of Muxbite. Every verified @muxbite handle lives below, so you always know which account is the real one.</p>
-    </div>
-    <div>
-      <p>Beyond games, Muxbite builds software and AI — an independent lab made from scratch, in public.</p>
-      <p>Business, collabs or sponsorships? Reach out on any official handle.</p>
-    </div>
-  </div>
-</div></section>
+<div class="tick" aria-hidden="true"><div id="tk"></div></div>
 
 <section id="games"><div class="wrap">
-  <span class="tag">Library</span><h2>What I play</h2>
-  <div class="chips" id="chips"></div>
-  <div class="grid" id="gamegrid"></div>
+  <h2 class="rv"><small>01</small>Games</h2>
+  <div class="rows" id="rows"></div>
 </div></section>
 
-<section id="clips"><div class="wrap">
-  <span class="tag">Content</span><h2>Latest drops</h2>
-  <div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUn64ljouWtmBO8Dp2-FW4nQ" title="Latest Muxbite video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-  <div class="grid" id="clipgrid"></div>
+<section id="watch" style="padding-top:0"><div class="wrap">
+  <h2 class="rv"><small>02</small>Watch &amp; follow</h2>
+  <div class="hub">
+    <div class="vid rv"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUn64ljouWtmBO8Dp2-FW4nQ" title="Latest Muxbite video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div><p class="rv" style="line-height:1.7;margin-bottom:16px">Every official account is <b>@muxbite</b>. If it isn’t listed here, it isn’t me.</p><div class="hg" id="hgrid"></div></div>
+  </div>
+<div class="feed"><h3 class="rv">Latest posts</h3><div class="ftabs" id="ftabs" role="tablist"></div><div class="fpane" id="fpane" role="tabpanel"></div></div>
 </div></section>
 
-<section id="shop"><div class="wrap">
-  <span class="tag">Official merch</span><h2>Muxbite shop</h2>
-  <div class="chips" id="shopchips"></div>
-  <div class="grid" id="shopgrid"></div>
+<section id="shop" style="padding-top:0"><div class="wrap">
+  <h2 class="rv"><small>03</small>Merch</h2>
+  <div class="grid" id="sgrid"></div>
 </div></section>
 
-<section id="handles"><div class="wrap">
-  <div class="hd"><div><span class="tag">Official handles</span><h2 style="margin-bottom:0">@muxbite everywhere</h2></div>
-  <button class="btn p" id="copy">Copy @muxbite</button></div>
-  <div class="grid" id="hgrid" style="margin-top:28px"></div>
+<section id="reviews" style="padding-top:0"><div class="wrap">
+  <h2 class="rv"><small>04</small>What people say</h2>
+  <div class="ctl"><button class="ib" id="prev" aria-label="Previous reviews"></button><button class="ib" id="next" aria-label="Next reviews"></button></div>
+  <div class="scr" id="scr" tabindex="0" role="region" aria-label="Reviews"></div>
 </div></section>
 
-<div class="wrap"><footer><span class="logo">Muxbite</span><span>© 2026 Muxbite · Official website</span></footer></div>
-<noscript><div class="wrap" style="padding-top:24px;padding-bottom:24px"><h2>Official @muxbite handles</h2><p><a href="https://www.facebook.com/muxbite">Facebook</a> · <a href="https://www.instagram.com/muxbite">Instagram</a> · <a href="https://x.com/muxbite">X</a> · <a href="https://www.youtube.com/@muxbite">YouTube</a> · <a href="https://www.threads.net/@muxbite">Threads</a></p></div></noscript>
+<section id="faq" style="padding-top:0"><div class="wrap">
+  <h2 class="rv"><small>05</small>FAQ</h2>
+  <div id="fqs"></div>
+</div></section>
+
+<section id="contact" style="padding-top:0"><div class="wrap">
+  <div class="cta rv"><div><h2>Work with Muxbite</h2><p>Sponsorships, press or a dev project. Send the details and I’ll reply.</p></div>
+  <div class="btns" style="margin:0"><a class="btn a" href="mailto:muxbite@gmail.com?subject=Sponsorship%20enquiry">Sponsor</a><a class="btn b" href="mailto:muxbite@gmail.com?subject=Dev%20project">Dev project</a><a class="btn g" href="mailto:muxbite@gmail.com?subject=Press%20kit">Press kit</a></div></div>
+</div></section>
+
+<div class="wrap"><footer>
+  <span><span class="logo">Muxbite</span> © 2026</span>
+  <span><a href="https://www.youtube.com/@muxbite">YouTube</a><a href="https://www.instagram.com/muxbite">Instagram</a><a href="https://x.com/muxbite">X</a><a href="mailto:muxbite@gmail.com">Email</a></span>
+</footer></div>
+<noscript><div class="wrap" style="padding:24px 16px"><p><a href="https://www.facebook.com/muxbite">Facebook</a> · <a href="https://www.instagram.com/muxbite">Instagram</a> · <a href="https://x.com/muxbite">X</a> · <a href="https://www.youtube.com/@muxbite">YouTube</a> · <a href="https://www.threads.net/@muxbite">Threads</a></p></div></noscript>
+<div id="tab" role="navigation" aria-label="App navigation"></div>
+<div id="sheet" role="dialog" aria-label="More"><div class="grab"></div><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><button id="sTheme">Switch theme</button><button id="sInst">Install app</button></div>
 <div id="scrim"></div>
-<aside id="cart" aria-label="Cart"><div class="ch"><b>Your cart</b><button class="ib" id="cclose">Close</button></div><div id="citems"></div><div class="cf"><div class="tot"><span>Total</span><b id="ctot">₹0</b></div><button class="btn p" id="checkout" style="width:100%">Checkout</button><small>Online payments aren’t live yet. Checkout copies your order so you can send it to @muxbite on any official handle.</small></div></aside>
+<aside id="cart" aria-label="Cart"><div class="ch"><b>Your cart</b><button class="ib" id="cclose">Close</button></div><div id="citems"></div><div class="cf"><div class="tot"><span>Total</span><b id="ctot">₹0</b></div><button class="btn a" id="checkout" style="width:100%">Checkout</button><small>Online payments aren’t live yet. Checkout copies your order so you can send it to @muxbite on any official handle.</small></div></aside>
 <div id="toast"></div>
 
 <script>
-// ✏️ EDIT YOUR CONTENT HERE
-var GAMES=[
- {n:'Valorant',t:'FPS',d:'Ranked grind, clutch rounds and aim practice.',h:'Main'},
- {n:'Free Fire',t:'Mobile',d:'Squad pushes and rush plays on mobile.',h:'Daily'},
- {n:'Minecraft',t:'Sandbox',d:'Survival worlds, builds and redstone nonsense.',h:'Chill'},
- {n:'GTA V',t:'Open World',d:'Roleplay, chaos and cinematic clips.',h:'Weekend'},
- {n:'Indie Gems',t:'Indie',d:'Small games, big vibes. Hidden picks.',h:'Always'}
+// ✏️ EDIT CONTENT HERE
+var GAMES=[['Valorant','FPS'],['Free Fire','Battle Royale'],['GTA V','Open world'],['Minecraft','Sandbox'],['Racing games','Racing']];
+var HANDLES=[['Facebook','facebook','https://www.facebook.com/muxbite'],['Instagram','instagram','https://www.instagram.com/muxbite'],['X (Twitter)','x','https://x.com/muxbite'],['YouTube','youtube','https://www.youtube.com/@muxbite'],['Threads','threads','https://www.threads.net/@muxbite'],['Discord','discord','#']];
+// Add img:'merch/cap.jpg' to any item below to show your photo instead of the icon
+var SHOP=[{id:'cap',n:'Muxbite Cap',p:499,i:'cap'},{id:'tee',n:'Muxbite T-Shirt',p:699,i:'tee',s:1},{id:'hood',n:'Muxbite Hoodie',p:1499,i:'hoodie',s:1},{id:'pad',n:'Mousepad XL',p:599,i:'mousepad'},{id:'mug',n:'Muxbite Mug',p:349,i:'mug'},{id:'stk',n:'Sticker Pack',p:149,i:'sticker'}];
+// Sample reviews: replace with real ones
+var REVIEWS=[
+ {q:'Clutch plays every stream. The community is the best part of the channel.',n:'Viewer'},
+ {q:'Explains things in Hindi and English, so everyone can follow along.',n:'Subscriber'},
+ {q:'Clear communication, quick delivery and the build worked first time.',n:'Client'},
+ {q:'Professional to work with on our campaign. Would collaborate again.',n:'Brand partner'},
+ {q:'Best racing runs on the internet. Instant follow.',n:'Viewer'},
+ {q:'Great tech tips without the fluff.',n:'Subscriber'}
 ];
-var CLIPS=[{e:'target',t:'Insane 1v4 clutch',k:'Highlight'},{e:'film',t:'Setup tour & workflow',k:'Vlog'},{e:'code',t:'How I build my own AI',k:'Behind the scenes'}];
-var HANDLES=[
- ['Facebook','facebook','https://www.facebook.com/muxbite'],
- ['Instagram','instagram','https://www.instagram.com/muxbite'],
- ['X (Twitter)','x','https://x.com/muxbite'],
- ['YouTube','youtube','https://www.youtube.com/@muxbite'],
- ['Threads','threads','https://www.threads.net/@muxbite'],
- ['Discord','discord','#']
+var FAQS=[
+ ['Where can I watch your gameplay?','On YouTube at @muxbite. Other official accounts are in the Watch & follow section.'],
+ ['How do I collaborate or sponsor?','Email muxbite@gmail.com or message any official @muxbite handle with your brand, goals and timeline.'],
+ ['Do you take dev work?','Email muxbite@gmail.com with what you want built and your deadline, and I’ll let you know.'],
+ ['How do I buy merch?','Add items to the cart. Online payments aren’t live yet, so checkout copies your order to send on any official handle.'],
+ ['What do you play?','Mostly FPS, battle royale and racing games, in Hindi and English.'],
+ ['How do I know an account is official?','Every official account is @muxbite and listed on this page. If it isn’t listed, it isn’t me.']
 ];
-var ROLES=['gamer','creator','AI builder','solo founder','clutch merchant'];
+var ROLES=['gamer','developer','clutch merchant','bug fixer'];
 
-var $=function(i){return document.getElementById(i)};
+var $=function(i){return document.getElementById(i)},root=document.documentElement;
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1800)}
+var P={cap:'<path d="M3 15c0-5 4-9 9-9s9 4 9 9z"/><path d="M3 15c-1.5 0-1 3 1.5 3H15c3 0 5-1.5 5-3M12 6v3"/>',tee:'<path d="M8 3L3 7l3 4 2-1v11h8V10l2 1 3-4-5-4c-1 2-2.5 3-4 3S9 5 8 3z"/>',hoodie:'<path d="M8 3L3 8l2.5 4L8 10.5V21h8V10.5l2.5 1.5L21 8l-5-5c-.5 2-2 3.5-4 3.5S8.5 5 8 3z"/><path d="M12 7v5M10 21v-4h4v4"/>',mug:'<path d="M5 5h11v11a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 8h2a3 3 0 0 1 0 6h-2"/>',mousepad:'<rect x="2" y="6" width="20" height="12" rx="3"/><rect x="15" y="9" width="3" height="5" rx="1.5"/>',sticker:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M4 14c4 0 6 2 6 6"/>',
+youtube:'<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/>',instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>',x:'<path d="M4 4l16 16M20 4L4 20"/>',facebook:'<path d="M14 21v-8h3l.5-3.5H14V7.5c0-1 .5-1.5 1.5-1.5H18V3h-3a4 4 0 0 0-4 4v2.5H8V13h3v8z"/>',threads:'<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>',discord:'<path d="M7 7c3-1.5 7-1.5 10 0 2 3 3 6.5 3 10-2 1.5-3.5 2-5 2l-1-2c-1 .3-3 .3-4 0l-1 2c-1.5 0-3-.5-5-2 0-3.5 1-7 3-10z"/><circle cx="9.5" cy="12.5" r="1" fill="currentColor"/><circle cx="14.5" cy="12.5" r="1" fill="currentColor"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',play:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>',arrow:'<path d="M7 17L17 7M8 7h9v9"/>',l:'<path d="M15 5l-7 7 7 7"/>',r:'<path d="M9 5l7 7-7 7"/>',dl:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',bag:'<path d="M5 8h14l1 13H4z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',half:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',home:'<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>',pad:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".8" fill="currentColor"/><circle cx="18" cy="13.5" r=".8" fill="currentColor"/>',dots:'<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>'};
+function I(n){return '<svg class="i" viewBox="0 0 24 24">'+(P[n]||'')+'</svg>'}
+$('install').innerHTML=I('dl')+' Install';$('cartbtn').innerHTML=I('bag')+' Cart (<span id="cn">0</span>)';$('theme').innerHTML=I('half')+' Theme';
+$('c1').innerHTML=I('play')+' Watch gameplay';$('c2').innerHTML=I('mail')+' Work with me';$('prev').innerHTML=I('l');$('next').innerHTML=I('r');
 
-// theme
-var root=document.documentElement,th=ls('mb-theme');if(th)root.dataset.theme=th;
-$('theme').onclick=function(){var dark=root.dataset.theme==='dark';root.dataset.theme=dark?'light':'dark';ls('mb-theme',root.dataset.theme)};
+root.dataset.theme=ls('mb-theme2')||'light';
+$('theme').onclick=function(){root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';ls('mb-theme2',root.dataset.theme)};
+var ri=0,ci=0,del=false;(function tick(){var w=ROLES[ri];$('role').textContent=w.slice(0,ci);if(!del&&ci===w.length){del=true;return setTimeout(tick,1300)}if(del&&ci===0){del=false;ri=(ri+1)%ROLES.length}ci+=del?-1:1;setTimeout(tick,del?40:85)})();
 
-// icons
-var P={
-cap:'<path d="M3 15c0-5 4-9 9-9s9 4 9 9z"/><path d="M3 15c-1.500 0-1 3 1.500 3H15c3 0 5-1.500 5-3M12 6v3"/>',
-tee:'<path d="M8 3L3 7l3 4 2-1v11h8V10l2 1 3-4-5-4c-1 2-2.500 3-4 3S9 5 8 3z"/>',
-hoodie:'<path d="M8 3L3 8l2.500 4L8 10.500V21h8V10.500l2.500 1.500L21 8l-5-5c-.5 2-2 3.500-4 3.500S8.500 5 8 3z"/><path d="M12 7v5M10 21v-4h4v4"/>',
-mug:'<path d="M5 5h11v11a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 8h2a3 3 0 0 1 0 6h-2"/>',
-mousepad:'<rect x="2" y="6" width="20" height="12" rx="3"/><rect x="15" y="9" width="3" height="5" rx="1.5"/>',
-sticker:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M4 14c4 0 6 2 6 6"/>',
-tote:'<path d="M5 8h14l1 13H4z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
-target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/>',
-film:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 15h18M8 4v16M16 4v16"/>',
-code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
-dot:'<circle cx="12" cy="12" r="5" fill="currentColor"/>',
-youtube:'<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/>',
-instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>',
-x:'<path d="M4 4l16 16M20 4L4 20"/>',
-twitch:'<path d="M4 3h17v11l-5 5h-4l-3 3v-3H4z"/><path d="M11 8v4M16 8v4"/>',
-tiktok:'<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.3 2.6 2 4.3 5 4.5"/>',
-facebook:'<path d="M14 21v-8h3l.5-3.5H14V7.5c0-1 .5-1.500 1.500-1.500H18V3h-3a4 4 0 0 0-4 4v2.500H8V13h3v8z"/>',
-threads:'<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>',
-telegram:'<path d="M21 4L3 11l5 2 2 6 3-4 5 4z"/><path d="M8 13l9-6"/>',
-reddit:'<circle cx="12" cy="14" r="7"/><circle cx="9.500" cy="13" r="1" fill="currentColor"/><circle cx="14.500" cy="13" r="1" fill="currentColor"/><path d="M9.500 16.500c1.500 1 3.500 1 5 0M12 7l1.500-4 4 1"/>',
-github:'<path d="M9 19c-4 1.200-4-2-6-2.500m12 5v-3.500c0-1 .1-1.400-.5-2 2.800-.3 5.500-1.400 5.500-6a4.600 4.600 0 0 0-1.300-3.200 4.200 4.200 0 0 0-.1-3.200s-1.100-.3-3.500 1.300a12 12 0 0 0-6.200 0C6.500 2.800 5.400 3.100 5.400 3.100a4.200 4.200 0 0 0-.1 3.200A4.600 4.600 0 0 0 4 9.500c0 4.600 2.700 5.700 5.500 6-.6.600-.6 1.200-.5 2V21"/>',
-discord:'<path d="M7 7c3-1.500 7-1.500 10 0 2 3 3 6.500 3 10-2 1.500-3.500 2-5 2l-1-2c-1 .3-3 .3-4 0l-1 2c-1.500 0-3-.5-5-2 0-3.500 1-7 3-10z"/><circle cx="9.500" cy="12.500" r="1" fill="currentColor"/><circle cx="14.500" cy="12.500" r="1" fill="currentColor"/>'};
-function ICON(n){return '<svg class="i" viewBox="0 0 24 24">'+(P[n]||'')+'</svg>'}
+var n=0,AC=['var(--g)','var(--b)','var(--a)'];
+function card(h,ac){var c=document.createElement('div');c.className='card rv';c.style.cssText='--ac:'+ac+';--d:'+(n++%6);c.innerHTML=h;return c}
+var tk='';for(var j=0;j<2;j++)tk+='<span>&nbsp;Gaming / Code / Clutch / Build / Repeat /&nbsp;</span>';$('tk').innerHTML=tk+tk;
+GAMES.forEach(function(g,i){var a=document.createElement('a');a.className='row rv';a.style.setProperty('--d',i);a.href='https://www.youtube.com/@muxbite';a.target='_blank';a.rel='noopener';a.innerHTML='<span class="n">0'+(i+1)+'</span><b>'+g[0]+'</b><span class="gn">'+g[1]+'</span><span class="w">Watch '+I('arrow')+'</span>';$('rows').appendChild(a)});
+HANDLES.forEach(function(h,i){var a=card(I(h[1])+'<span><b>'+h[0]+'</b><small>@muxbite</small></span>',AC[i%3]);var l=document.createElement('a');l.className='card hc rv';l.style.cssText='--ac:'+AC[i%3]+';--d:'+i;l.href=h[2];if(h[2]!=='#'){l.target='_blank';l.rel='noopener'}l.innerHTML=a.innerHTML;$('hgrid').appendChild(l);n--});
+REVIEWS.forEach(function(r){var c=card('<span class="stars" aria-label="5 out of 5 stars">★★★★★</span><p>“'+r.q+'”</p><small>'+r.n+'</small>',AC[2]);c.classList.add('rc');$('scr').appendChild(c)});
+FAQS.forEach(function(f,i){var d=document.createElement('div');d.className='fq rv';d.innerHTML='<button aria-expanded="false" aria-controls="fa'+i+'"><span>'+f[0]+'</span><span class="pl">'+I('plus')+'</span></button><div class="fa" id="fa'+i+'" role="region"><div><p>'+f[1]+'</p></div></div>';var b=d.firstChild;b.onclick=function(){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o)};$('fqs').appendChild(d)});
 
-// typewriter
-var ri=0,ci=0,del=false;
-(function tick(){var w=ROLES[ri];$('role').textContent=w.slice(0,ci);
- if(!del&&ci===w.length){del=true;return setTimeout(tick,1300)}
- if(del&&ci===0){del=false;ri=(ri+1)%ROLES.length}
- ci+=del?-1:1;setTimeout(tick,del?40:85)})();
+// reviews: auto-scroll, pause on hover/focus/touch, drag + arrows
+var sc=$('scr'),pz=false,dr=null,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+setInterval(function(){if(pz||dr||rm)return;if(sc.scrollLeft>=sc.scrollWidth-sc.clientWidth-1)sc.scrollLeft=0;else sc.scrollLeft+=1},30);
+['mouseenter','focusin','touchstart'].forEach(function(e){sc.addEventListener(e,function(){pz=true})});['mouseleave','focusout','touchend'].forEach(function(e){sc.addEventListener(e,function(){pz=false})});
+sc.onpointerdown=function(e){if(e.pointerType!=='mouse')return;dr={x:e.clientX,s:sc.scrollLeft};sc.setPointerCapture(e.pointerId);sc.style.cursor='grabbing'};
+sc.onpointermove=function(e){if(dr)sc.scrollLeft=dr.s-(e.clientX-dr.x)};sc.onpointerup=sc.onpointercancel=function(){dr=null;sc.style.cursor=''};
+$('prev').onclick=function(){sc.scrollBy({left:-352,behavior:'smooth'})};$('next').onclick=function(){sc.scrollBy({left:352,behavior:'smooth'})};
 
-// games + filter
-var types=['All'].concat(GAMES.map(function(g){return g.t}).filter(function(x,i,a){return a.indexOf(x)===i}));
-types.forEach(function(t,i){var b=document.createElement('button');b.className='chip'+(i?'':' on');b.textContent=t;
- b.onclick=function(){document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});b.classList.add('on');
-  document.querySelectorAll('#gamegrid .card').forEach(function(c){c.classList.toggle('hide',t!=='All'&&c.dataset.t!==t)})};$('chips').appendChild(b)});
-GAMES.forEach(function(g){var c=document.createElement('div');c.className='card';c.dataset.t=g.t;
- c.innerHTML='<span class="k">'+g.t+'</span><h3>'+g.n+'</h3><p>'+g.d+'</p><div class="h">'+ICON('dot')+' '+g.h+'</div>';$('gamegrid').appendChild(c)});
-CLIPS.forEach(function(g){var c=document.createElement('div');c.className='card';
- c.innerHTML='<div class="clip">'+ICON(g.e)+'</div><span class="k">'+g.k+'</span><h3>'+g.t+'</h3>';$('clipgrid').appendChild(c)});
-
-// handles
-HANDLES.forEach(function(h){var a=document.createElement('a');a.className='h-card';a.href=h[2];if(h[2]!=='#'){a.target='_blank';a.rel='noopener'}
- a.innerHTML='<span class="ico">'+ICON(h[1])+'</span><span><b>'+h[0]+'</b><small>@muxbite</small></span>';$('hgrid').appendChild(a)});
-$('copy').onclick=function(){var ok=function(){toast('@muxbite copied')};
- try{navigator.clipboard.writeText('@muxbite').then(ok,function(){toast('@muxbite')})}catch(e){toast('@muxbite')}};
-
-// tilt
-document.querySelectorAll('#gamegrid .card,#clipgrid .card').forEach(function(c){
- c.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(700px) rotateY('+x*10+'deg) rotateX('+-y*10+'deg) translateY(-3px)'});
- c.addEventListener('pointerleave',function(){c.style.transform=''})});
-
-// XP bar
-addEventListener('scroll',function(){var h=document.documentElement;$('xp').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%'},{passive:true});
-
+// merch mockups (drawn in code). A real photo via img:'...' overrides these.
+var F='font-family="Magneto,Racing Sans One,Impact,sans-serif" text-anchor="middle"';
+var MOCK={
+tee:'<path d="M62 18L20 40l16 30 20-10v80h88V60l20 10 16-30-42-22c-6 12-20 18-38 18S68 30 62 18z" fill="#0b0b0b"/><text x="100" y="96" '+F+' font-size="24" fill="#fff">Muxbite</text>',
+hood:'<path d="M64 16L20 42l16 34 20-10v76h88V66l20 10 16-34-44-26c-4 18-18 28-36 28S68 34 64 16z" fill="#3a3a3a"/><path d="M72 16c4 22 14 30 28 30s24-8 28-30" fill="none" stroke="#777" stroke-width="3"/><path d="M92 46v22M108 46v22" stroke="#fff" stroke-width="2"/><path d="M68 118h64l8 22H60z" fill="#2c2c2c"/><text x="100" y="100" '+F+' font-size="19" fill="#fff">Muxbite</text>',
+cap:'<path d="M40 104c0-40 26-62 60-62s60 22 60 62z" fill="#fff" stroke="#0b0b0b" stroke-width="4"/><path d="M36 104h128c14 0 28 6 28 14-26 8-74 6-112 2-28-3-44-8-44-16z" fill="#0b0b0b"/><circle cx="100" cy="43" r="4" fill="#0b0b0b"/><text x="100" y="88" '+F+' font-size="30" fill="#0b0b0b">M</text>',
+mug:'<path d="M52 36h84v76a14 14 0 0 1-14 14H66a14 14 0 0 1-14-14z" fill="#fff" stroke="#0b0b0b" stroke-width="4"/><path d="M136 52h14a18 18 0 0 1 0 36h-14" fill="none" stroke="#0b0b0b" stroke-width="6"/><text x="94" y="88" '+F+' font-size="18" fill="#0b0b0b">Muxbite</text>',
+pad:'<rect x="14" y="36" width="172" height="90" rx="12" fill="#0b0b0b"/><rect x="21" y="43" width="158" height="76" rx="8" fill="none" stroke="#777" stroke-dasharray="4 4"/><text x="100" y="92" '+F+' font-size="32" fill="#fff">Muxbite</text>',
+stk:'<g transform="rotate(-8 70 80)"><rect x="28" y="38" width="84" height="84" rx="14" fill="#fff" stroke="#0b0b0b" stroke-width="4"/><text x="70" y="92" '+F+' font-size="34" fill="#0b0b0b">M</text></g><g transform="rotate(8 130 80)"><rect x="92" y="48" width="84" height="74" rx="14" fill="#0b0b0b"/><text x="134" y="94" '+F+' font-size="20" fill="#fff">Muxbite</text></g>'};
 // shop
-var SHOP=[
- {id:'cap',n:'Muxbite Cap',c:'Apparel',p:499,i:'cap'},
- {id:'tee',n:'Muxbite T-Shirt',c:'Apparel',p:699,i:'tee',s:1},
- {id:'hood',n:'Muxbite Hoodie',c:'Apparel',p:1499,i:'hoodie',s:1},
- {id:'pad',n:'Muxbite Mousepad XL',c:'Gaming',p:599,i:'mousepad'},
- {id:'mug',n:'Muxbite Mug',c:'Accessories',p:349,i:'mug'},
- {id:'stk',n:'Sticker Pack',c:'Accessories',p:149,i:'sticker'},
- {id:'tote',n:'Muxbite Tote Bag',c:'Accessories',p:399,i:'tote'}
-];
-var cart=[],cur=function(n){return '₹'+n.toLocaleString('en-IN')};
+var cart=[],cur=function(v){return '₹'+v.toLocaleString('en-IN')};
 function fp(id){return SHOP.filter(function(x){return x.id===id})[0]}
 function oc(o){$('cart').classList.toggle('on',o);$('scrim').classList.toggle('on',o)}
-function rc(){var n=0,t=0,h='';cart.forEach(function(c,i){var p=fp(c.id);n+=c.q;t+=p.p*c.q;h+='<div class="ci"><span class="th">'+ICON(p.i)+'</span><div class="m"><b>'+p.n+'</b><small>'+(c.s?'Size '+c.s+' · ':'')+cur(p.p)+'</small></div><div class="q"><button data-i="'+i+'" data-d="-1">−</button>'+c.q+'<button data-i="'+i+'" data-d="1">+</button></div></div>'});
- $('citems').innerHTML=h||'<p style="color:var(--mut);padding:20px 0">Your cart is empty.</p>';$('ctot').textContent=cur(t);$('cn').textContent=n}
-function add(id,s){var k=cart.filter(function(c){return c.id===id&&c.s===s})[0];if(k)k.q++;else cart.push({id:id,s:s,q:1});rc();toast('Added to cart')}
-['All','Apparel','Gaming','Accessories'].forEach(function(t,i){var b=document.createElement('button');b.className='sc'+(i?'':' on');b.textContent=t;b.onclick=function(){document.querySelectorAll('.sc').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('#shopgrid .card').forEach(function(c){c.classList.toggle('hide',t!=='All'&&c.dataset.t!==t)})};$('shopchips').appendChild(b)});
-SHOP.forEach(function(p){var c=document.createElement('div');c.className='card pc';c.dataset.t=p.c;var s=p.s?'M':'';
- var sz=p.s?'<div class="sz">'+['S','M','L','XL'].map(function(x){return '<button data-s="'+x+'"'+(x==='M'?' class="on"':'')+'>'+x+'</button>'}).join('')+'</div>':'';
- c.innerHTML='<div class="art">'+ICON(p.i)+'</div><span class="k">'+p.c+'</span><h3>'+p.n+'</h3><div class="pr">'+cur(p.p)+'</div>'+sz+'<button class="btn p" style="width:100%">Add to cart</button>';
- c.onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.s){s=b.dataset.s;c.querySelectorAll('.sz button').forEach(function(x){x.classList.toggle('on',x===b)})}else add(p.id,s)};$('shopgrid').appendChild(c)});
+function rc(){var q=0,t=0,h='';cart.forEach(function(c,i){var p=fp(c.id);q+=c.q;t+=p.p*c.q;h+='<div class="ci"><div class="m"><b>'+p.n+'</b><small>'+(c.s?'Size '+c.s+' · ':'')+cur(p.p)+'</small></div><div class="q"><button data-i="'+i+'" data-d="-1">−</button>'+c.q+'<button data-i="'+i+'" data-d="1">+</button></div></div>'});$('citems').innerHTML=h||'<p style="color:var(--mut);padding:20px 0">Your cart is empty.</p>';$('ctot').textContent=cur(t);$('cn').textContent=q}
+SHOP.forEach(function(p){var s=p.s?'M':'',c=card('<div class="thm">'+(p.img?'<img src="'+p.img+'" alt="'+p.n+'" loading="lazy">':MOCK[p.id]?'<svg class="mk" viewBox="0 0 200 160" role="img" aria-label="'+p.n+'">'+MOCK[p.id]+'</svg>':I(p.i))+'</div><span class="bdg">Merch</span><h3>'+p.n+'</h3><div class="pr">'+cur(p.p)+'</div>'+(p.s?'<div class="sz">'+['S','M','L','XL'].map(function(x){return '<button data-s="'+x+'"'+(x==='M'?' class="on"':'')+'>'+x+'</button>'}).join('')+'</div>':'')+'<button class="btn a">Add to cart</button>',AC[2]);
+ c.onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.s){s=b.dataset.s;c.querySelectorAll('.sz button').forEach(function(x){x.classList.toggle('on',x===b)})}else{var k=cart.filter(function(z){return z.id===p.id&&z.s===s})[0];if(k)k.q++;else cart.push({id:p.id,s:s,q:1});rc();toast('Added to cart')}};$('sgrid').appendChild(c)});
 $('citems').onclick=function(e){var b=e.target.closest('button');if(!b)return;var c=cart[b.dataset.i];c.q+=+b.dataset.d;if(c.q<1)cart.splice(+b.dataset.i,1);rc()};
-$('cartbtn').onclick=function(){oc(true)};$('cclose').onclick=$('scrim').onclick=function(){oc(false)};
-addEventListener('keydown',function(e){if(e.key==='Escape')oc(false)});
-$('checkout').onclick=function(){if(!cart.length){toast('Your cart is empty');return}var t=0,l=cart.map(function(c){var p=fp(c.id);t+=p.p*c.q;return c.q+' x '+p.n+(c.s?' ('+c.s+')':'')}).join(', ');var txt='Muxbite order: '+l+' | Total '+cur(t);
- try{navigator.clipboard.writeText(txt).then(function(){toast('Order copied — send it to @muxbite')},function(){toast('Send your order to @muxbite')})}catch(e){toast('Send your order to @muxbite')}};
-rc();
+$('cartbtn').onclick=function(){oc(true)};$('cclose').onclick=$('scrim').onclick=function(){oc(false);os(false)};addEventListener('keydown',function(e){if(e.key==='Escape')oc(false)});
+$('checkout').onclick=function(){if(!cart.length){toast('Your cart is empty');return}var t=0,l=cart.map(function(c){var p=fp(c.id);t+=p.p*c.q;return c.q+' x '+p.n+(c.s?' ('+c.s+')':'')}).join(', '),x='Muxbite order: '+l+' | Total '+cur(t);try{navigator.clipboard.writeText(x).then(function(){toast('Order copied — send it to @muxbite')},function(){toast('Send your order to @muxbite')})}catch(e){toast('Send your order to @muxbite')}};rc();
+
+// scroll reveal + progress bar
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;el.classList.add('in');io.unobserve(el);setTimeout(function(){el.classList.remove('rv','in')},1100)})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+addEventListener('scroll',function(){$('xp').style.width=(root.scrollTop/(root.scrollHeight-root.clientHeight||1)*100)+'%'},{passive:true});
+
+// latest posts feed
+// Instagram/Threads: paste your latest post URL as the 4th value, e.g. 'https://www.instagram.com/p/XXXX/'
+var FEED=[['Instagram','instagram','https://www.instagram.com/muxbite',''],['X','x','https://x.com/muxbite',''],['Facebook','facebook','https://www.facebook.com/muxbite',''],['Threads','threads','https://www.threads.net/@muxbite','']],twl=0;
+function feed(i){var f=FEED[i],p=$('fpane'),h='';
+ document.querySelectorAll('.ftab').forEach(function(b,j){b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});
+ if(f[1]==='facebook')h='<iframe loading="lazy" height="560" title="Facebook posts" src="https://www.facebook.com/plugins/page.php?href='+encodeURIComponent(f[2])+'&tabs=timeline&width=500&height=560&small_header=true&hide_cover=true&show_facepile=false"></iframe>';
+ else if(f[1]==='x')h='<a class="twitter-timeline" data-height="560" href="https://twitter.com/muxbite">Posts by @muxbite</a>';
+ else if(f[3])h='<iframe loading="lazy" height="560" title="'+f[0]+' post" src="'+f[3].replace(/\/?$/,'/')+'embed"></iframe>';
+ p.innerHTML=h+'<a class="btn" href="'+f[2]+'" target="_blank" rel="noopener">'+I(f[1])+' Open '+f[0]+' '+I('arrow')+'</a>';
+ if(f[1]==='x'){if(window.twttr&&twttr.widgets)twttr.widgets.load(p);else if(!twl){twl=1;var sc2=document.createElement('script');sc2.src='https://platform.twitter.com/widgets.js';sc2.async=true;document.body.appendChild(sc2)}}}
+FEED.forEach(function(f,i){var b=document.createElement('button');b.className='ftab';b.setAttribute('role','tab');b.innerHTML=I(f[1])+' '+f[0];b.onclick=function(){feed(i)};$('ftabs').appendChild(b)});feed(0);
+
+// app shell: splash, bottom tab bar, more sheet, scroll-spy
+function os(o){$('sheet').classList.toggle('on',o);$('scrim').classList.toggle('on',o)}
+var vib=function(){try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+[['top','home','Home'],['games','pad','Games'],['watch','youtube','Watch'],['shop','bag','Shop']].forEach(function(t){var a=document.createElement('a');a.href='#'+t[0];a.dataset.s=t[0];a.innerHTML=I(t[1])+'<span>'+t[2]+'</span>';a.onclick=vib;$('tab').appendChild(a)});
+var mb=document.createElement('button');mb.innerHTML=I('dots')+'<span>More</span>';mb.onclick=function(){vib();os(true)};$('tab').appendChild(mb);
+document.querySelectorAll('#sheet a').forEach(function(a){a.onclick=function(){os(false)}});
+$('sTheme').onclick=function(){os(false);$('theme').click()};$('sInst').onclick=function(){os(false);$('install').click()};
+var so=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var id=e.target.id,k=['top','games','watch','shop'].indexOf(id)>-1?id:'more';document.querySelectorAll('#tab a').forEach(function(a){a.classList.toggle('on',a.dataset.s===k)});mb.classList.toggle('on',k==='more')})},{rootMargin:'-45% 0px -50% 0px'});
+['top','games','watch','shop','reviews','faq','contact'].forEach(function(id){var el=$(id);if(el)so.observe(el)});
+var sp=$('splash'),seen=0;try{seen=sessionStorage.getItem('mb-splash')}catch(e){}
+if(seen||rm){sp.remove()}else{var im=document.querySelector('.mk2 img');if(im)$('spimg').src=im.src;else $('spimg').remove();
+ var go=function(){setTimeout(function(){sp.classList.add('out');setTimeout(function(){sp.remove()},500);try{sessionStorage.setItem('mb-splash','1')}catch(e){}},1500)};
+ if(document.readyState==='complete')go();else addEventListener('load',go)}
 
 // install app (PWA)
-var dip=null,ib=$('install'),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+var dip=null,ib=$('install'),sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 if('serviceWorker' in navigator&&/^https:|localhost/.test(location.protocol+location.hostname)){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
-addEventListener('beforeinstallprompt',function(e){e.preventDefault();dip=e;if(!standalone)ib.hidden=false});
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();dip=e;if(!sa)ib.hidden=false});
 addEventListener('appinstalled',function(){dip=null;ib.hidden=true;toast('Muxbite installed')});
-if(!standalone&&/iphone|ipad|ipod/i.test(navigator.userAgent))ib.hidden=false;
+if(!sa&&/iphone|ipad|ipod/i.test(navigator.userAgent))ib.hidden=false;
 ib.onclick=function(){if(dip){dip.prompt();dip.userChoice.then(function(){dip=null;ib.hidden=true})}else toast('Tap Share, then Add to Home Screen')};
 
-// easter eggs
+// easter egg
 $('name').onclick=function(){document.body.classList.toggle('inv')};
-var seq=[38,38,40,40,37,39,37,39,66,65],pos=0;
-addEventListener('keydown',function(e){pos=e.keyCode===seq[pos]?pos+1:0;if(pos===seq.length){pos=0;document.body.classList.toggle('inv');toast('Inverted mode')}});
+var seq=[38,38,40,40,37,39,37,39,66,65],pos=0;addEventListener('keydown',function(e){pos=e.keyCode===seq[pos]?pos+1:0;if(pos===seq.length){pos=0;document.body.classList.toggle('inv');toast('Inverted mode')}});
 </script>
 </body>
 </html>
