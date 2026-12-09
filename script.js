@@ -1,5 +1,5 @@
 // ✏️ EDIT CONTENT HERE
-var GAMES=[['Valorant','FPS'],['Free Fire','Battle Royale'],['GTA V','Open world'],['Minecraft','Sandbox'],['Racing games','Racing']];
+var GAMES=[['Valorant','FPS'],['Fortnite','Battle Royale'],['GTA V','Open world'],['Minecraft','Sandbox'],['Racing games','Racing']];
 var HANDLES=[['Facebook','facebook','https://www.facebook.com/muxbite'],['Instagram','instagram','https://www.instagram.com/muxbite'],['X (Twitter)','x','https://x.com/muxbite'],['YouTube','youtube','https://www.youtube.com/@muxbite'],['Threads','threads','https://www.threads.net/@muxbite'],['Discord','discord','#']];
 // Add img:'merch/cap.jpg' to any item below to show your photo instead of the icon
 var SHOP=[{id:'cap',n:'Muxbite Cap',p:499,i:'cap'},{id:'tee',n:'Muxbite T-Shirt',p:699,i:'tee',s:1},{id:'hood',n:'Muxbite Hoodie',p:1499,i:'hoodie',s:1},{id:'pad',n:'Mousepad XL',p:599,i:'mousepad'},{id:'mug',n:'Muxbite Mug',p:349,i:'mug'},{id:'stk',n:'Sticker Pack',p:149,i:'sticker'}];
