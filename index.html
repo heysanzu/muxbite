@@ -115,9 +115,6 @@ footer{padding:36px 0 48px;display:flex;justify-content:space-between;gap:16px;f
 #tab .on::before{content:"";position:absolute;top:-7px;width:24px;height:3px;border-radius:3px;background:var(--g)}
 body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}#toast{bottom:calc(86px + env(safe-area-inset-bottom,0px))}}
 @media (max-width:760px){#sgrid{grid-template-columns:repeat(2,1fr);gap:10px}#sgrid .card{padding:10px;border-radius:12px;gap:6px}#sgrid .thm{aspect-ratio:1;border-radius:8px}#sgrid .card h3{font-size:14px}#sgrid .pr{font-size:15px}#sgrid .bdg{font-size:9px;padding:2px 6px}#sgrid .sz{gap:4px}#sgrid .sz button{padding:4px 0;font-size:11px}#sgrid .btn{padding:9px 0;font-size:12px;border-radius:10px}}
-.feed h3{font:400 clamp(22px,3vw,30px) var(--brand);margin:48px 0 16px}.ftabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.ftab{display:inline-flex;align-items:center;gap:7px;font:500 13px var(--f);padding:8px 16px;border-radius:100px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;transition:background .15s,color .15s}.ftab.on{background:var(--ink);color:var(--invt);border-color:var(--ink)}
-.fpane{min-height:120px;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:14px}.fpane iframe{width:100%;max-width:500px;border:0;border-radius:10px;min-height:420px;background:var(--card)}
 </style>
 </head>
 <body>
@@ -161,7 +158,6 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}#toast{bottom:c
     <div class="vid rv"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUn64ljouWtmBO8Dp2-FW4nQ" title="Latest Muxbite video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
     <div><p class="rv" style="line-height:1.7;margin-bottom:16px">Every official account is <b>@muxbite</b>. If it isn’t listed here, it isn’t me.</p><div class="hg" id="hgrid"></div></div>
   </div>
-<div class="feed"><h3 class="rv">Latest posts</h3><div class="ftabs" id="ftabs" role="tablist"></div><div class="fpane" id="fpane" role="tabpanel"></div></div>
 </div></section>
 
 <section id="shop" style="padding-top:0"><div class="wrap">
@@ -275,18 +271,6 @@ $('checkout').onclick=function(){if(!cart.length){toast('Your cart is empty');re
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;el.classList.add('in');io.unobserve(el);setTimeout(function(){el.classList.remove('rv','in')},1100)})},{threshold:.12});
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 addEventListener('scroll',function(){$('xp').style.width=(root.scrollTop/(root.scrollHeight-root.clientHeight||1)*100)+'%'},{passive:true});
-
-// latest posts feed
-// Instagram/Threads: paste your latest post URL as the 4th value, e.g. 'https://www.instagram.com/p/XXXX/'
-var FEED=[['Instagram','instagram','https://www.instagram.com/muxbite',''],['X','x','https://x.com/muxbite',''],['Facebook','facebook','https://www.facebook.com/muxbite',''],['Threads','threads','https://www.threads.net/@muxbite','']],twl=0;
-function feed(i){var f=FEED[i],p=$('fpane'),h='';
- document.querySelectorAll('.ftab').forEach(function(b,j){b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});
- if(f[1]==='facebook')h='<iframe loading="lazy" height="560" title="Facebook posts" src="https://www.facebook.com/plugins/page.php?href='+encodeURIComponent(f[2])+'&tabs=timeline&width=500&height=560&small_header=true&hide_cover=true&show_facepile=false"></iframe>';
- else if(f[1]==='x')h='<a class="twitter-timeline" data-height="560" href="https://twitter.com/muxbite">Posts by @muxbite</a>';
- else if(f[3])h='<iframe loading="lazy" height="560" title="'+f[0]+' post" src="'+f[3].replace(/\/?$/,'/')+'embed"></iframe>';
- p.innerHTML=h+'<a class="btn" href="'+f[2]+'" target="_blank" rel="noopener">'+I(f[1])+' Open '+f[0]+' '+I('arrow')+'</a>';
- if(f[1]==='x'){if(window.twttr&&twttr.widgets)twttr.widgets.load(p);else if(!twl){twl=1;var sc2=document.createElement('script');sc2.src='https://platform.twitter.com/widgets.js';sc2.async=true;document.body.appendChild(sc2)}}}
-FEED.forEach(function(f,i){var b=document.createElement('button');b.className='ftab';b.setAttribute('role','tab');b.innerHTML=I(f[1])+' '+f[0];b.onclick=function(){feed(i)};$('ftabs').appendChild(b)});feed(0);
 
 // app shell: splash, bottom tab bar, more sheet, scroll-spy
 function os(o){$('sheet').classList.toggle('on',o);$('scrim').classList.toggle('on',o)}
