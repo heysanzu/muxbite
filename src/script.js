@@ -80,15 +80,14 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInte
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 addEventListener('scroll',function(){$('xp').style.width=(root.scrollTop/(root.scrollHeight-root.clientHeight||1)*100)+'%'},{passive:true});
 
-// hero background video: autoplays muted (browsers block sound until a tap), unmutes on first interaction
-var hv=$('hv'),snd=$('snd'),muted=true;
-function yt(f,a){try{hv.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a||[]}),'*')}catch(e){}}
-function setSnd(on){muted=!on;yt(on?'unMute':'mute');if(on)yt('setVolume',[100]);snd.innerHTML=I(on?'vol':'mute')+' Sound '+(on?'on':'off');snd.setAttribute('aria-pressed',on)}
-if(rm){document.querySelector('.hbg').remove();document.querySelector('.hov').remove();snd.remove()}else{
- setSnd(false);snd.onclick=function(){setSnd(muted)};
+// hero background video (assets/muxbiteVideo): autoplays muted, unmutes on first tap/click/key
+var hv=$('hv'),snd=$('snd');
+function setSnd(on){hv.muted=!on;if(on){hv.volume=1;var p=hv.play();if(p&&p.catch)p.catch(function(){})}snd.innerHTML=I(on?'vol':'mute')+' Sound '+(on?'on':'off');snd.setAttribute('aria-pressed',on)}
+if(rm){hv.removeAttribute('autoplay');hv.preload='none';hv.pause();snd.remove()}else{
+ hv.muted=true;setSnd(false);snd.onclick=function(){setSnd(hv.muted)};
  var first=function(e){if(snd.contains(e.target))return;document.removeEventListener('pointerdown',first);document.removeEventListener('keydown',first);setSnd(true)};
  document.addEventListener('pointerdown',first);document.addEventListener('keydown',first);
- new IntersectionObserver(function(es){yt(es[0].isIntersecting?'playVideo':'pauseVideo')}).observe($('top'))}
+ new IntersectionObserver(function(es){if(es[0].isIntersecting){var p=hv.play();if(p&&p.catch)p.catch(function(){})}else hv.pause()}).observe($('top'))}
 
 // app shell: splash, bottom tab bar, more sheet, scroll-spy
 function os(o){$('sheet').classList.toggle('on',o);$('scrim').classList.toggle('on',o)}

@@ -90,8 +90,11 @@ muxbite/
 │   ├── style.css           styles
 │   └── script.js           behavior
 ├── assets/
-│   ├── muxbite.png         logo / favicon
-│   └── banner.png          README banner
+│   ├── muxbite.png            logo / favicon
+│   ├── banner.png             README banner
+│   ├── muxbiteVideo.mp4       hero video (desktop)
+│   ├── muxbiteVideo-mobile.mp4  hero video (phones)
+│   └── muxbiteVideoPoster.jpg   hero poster frame
 ├── manifest.webmanifest    app install info
 └── sw.js                   offline support
 ```
