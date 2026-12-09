@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="banner.png" alt="Muxbite — Create without limits. Play hard, Rep what you build." width="100%">
+  <img src="assets/banner.png" alt="Muxbite — Create without limits. Play hard, Rep what you build." width="100%">
 </p>
 
 <p align="center">
@@ -82,6 +82,19 @@ Tap <b>Install</b> in the top bar. On iPhone: Share → Add to Home Screen.
 </p>
 
 No frameworks, no build step. Just plain HTML, CSS and JavaScript.
+
+```
+muxbite/
+├── index.html              page
+├── src/
+│   ├── style.css           styles
+│   └── script.js           behavior
+├── assets/
+│   ├── muxbite.png         logo / favicon
+│   └── banner.png          README banner
+├── manifest.webmanifest    app install info
+└── sw.js                   offline support
+```
 
 ## Work with me
 
