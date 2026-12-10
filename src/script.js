@@ -80,14 +80,15 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInte
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 addEventListener('scroll',function(){$('xp').style.width=(root.scrollTop/(root.scrollHeight-root.clientHeight||1)*100)+'%'},{passive:true});
 
-// hero background video (assets/muxbiteVideo): autoplays muted, unmutes on first tap/click/key
-var hv=$('hv'),snd=$('snd');
-function setSnd(on){hv.muted=!on;if(on){hv.volume=1;var p=hv.play();if(p&&p.catch)p.catch(function(){})}snd.innerHTML=I(on?'vol':'mute')+' Sound '+(on?'on':'off');snd.setAttribute('aria-pressed',on)}
-if(rm){hv.removeAttribute('autoplay');hv.preload='none';hv.pause();snd.remove()}else{
- hv.muted=true;setSnd(false);snd.onclick=function(){setSnd(hv.muted)};
- var first=function(e){if(snd.contains(e.target))return;document.removeEventListener('pointerdown',first);document.removeEventListener('keydown',first);setSnd(true)};
- document.addEventListener('pointerdown',first);document.addEventListener('keydown',first);
- new IntersectionObserver(function(es){if(es[0].isIntersecting){var p=hv.play();if(p&&p.catch)p.catch(function(){})}else hv.pause()}).observe($('top'))}
+// hero background video (assets/muxbiteVideo): tries to autoplay WITH sound; if the browser blocks it, plays muted and turns the sound on at the first tap, click or key press
+var hv=$('hv');
+function pl(){var p=hv.play();if(p&&p.catch)p.catch(function(){})}
+if(rm){hv.preload='none'}else{
+ hv.muted=false;hv.volume=1;
+ var p0=hv.play();if(p0&&p0.catch)p0.catch(function(){hv.muted=true;pl()});
+ var first=function(){['pointerdown','keydown','touchend'].forEach(function(ev){document.removeEventListener(ev,first)});if(hv.muted){hv.muted=false;hv.volume=1}pl()};
+ ['pointerdown','keydown','touchend'].forEach(function(ev){document.addEventListener(ev,first)});
+ new IntersectionObserver(function(es){if(es[0].isIntersecting)pl();else hv.pause()}).observe($('top'))}
 
 // app shell: splash, bottom tab bar, more sheet, scroll-spy
 function os(o){$('sheet').classList.toggle('on',o);$('scrim').classList.toggle('on',o)}
