@@ -1,6 +1,6 @@
 # Merch photos
 
-Real merch PNGs live here (all except the mouse so far). The shop picks them up automatically by file name. If a file is missing, the shop shows the drawn picture instead.
+Real merch PNGs live here. The shop picks them up automatically by file name. If a file is missing, the shop shows the drawn picture instead.
 
 | Product | File name |
 |---|---|
