@@ -21,7 +21,7 @@ nav{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-co
 .hero h1{font-family:var(--brand);font-weight:400;font-size:clamp(64px,17vw,210px);line-height:.95;margin:14px 0 22px;cursor:pointer;user-select:none;letter-spacing:.01em}
 .lead{font-size:clamp(20px,2.6vw,28px);line-height:1.45;max-width:640px}.qm{color:var(--g);font-weight:700}.sub{margin-top:12px;color:var(--mut)}
 .role{font:500 16px var(--f);margin-top:14px;color:var(--mut)}.role b{color:var(--ink)}.cur{animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
-.btns{display:flex;gap:16px;flex-wrap:wrap;margin-top:32px;align-items:center}.mk2{position:relative;display:inline-block;margin-left:6px;line-height:0}.mk2 img{height:34px;width:auto;display:block}.mk2 i{position:absolute;top:0;bottom:0}.mark .k{fill:var(--ink)}.mark text{fill:#fff;font-family:Magneto,'Racing Sans One',Impact,sans-serif;font-size:22px;text-anchor:middle}.mark .k+text{fill:var(--bg)}.mark text.dk{fill:#000}
+.btns{display:flex;gap:16px;flex-wrap:wrap;margin-top:32px;align-items:center}.mk2{position:relative;display:inline-block;margin-left:6px;line-height:0}.mk2 img{height:34px;width:auto;display:block}.mark .k{fill:var(--ink)}.mark text{fill:#fff;font-family:Magneto,'Racing Sans One',Impact,sans-serif;font-size:22px;text-anchor:middle}.mark .k+text{fill:var(--bg)}.mark text.dk{fill:#000}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:48px}
 .stat{padding:16px 18px;border-right:1px solid var(--line)}.stat:last-child{border:0}.stat span{font:700 11px var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 .stat b{display:block;margin-top:6px;font:500 15px var(--f);overflow-wrap:anywhere}
@@ -103,3 +103,14 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}#toast{bottom:c
 .hero .lead{font-size:clamp(28px,5.2vw,68px);line-height:1.12;max-width:900px}
 .hero .role{margin-top:18px}
 .thm{aspect-ratio:1}.thm img{object-fit:cover;padding:0}
+/* interactive XYZ logo */
+.mk2 .mkin{position:relative;display:block}
+.xb{position:absolute;top:0;bottom:0;background:none;border:0;padding:0;cursor:pointer;border-radius:12px}
+.xb:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+.xb.on::after{content:"";position:absolute;left:50%;bottom:-9px;width:7px;height:7px;border-radius:50%;background:var(--c);transform:translateX(-50%)}
+.xyzp{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);width:max-content;max-width:240px;display:none;flex-direction:column;gap:2px;line-height:1.35;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);border-left:4px solid var(--c);border-radius:12px;padding:10px 14px;color:#fff;font-family:var(--f);z-index:5}
+.xyzp.on{display:flex;animation:xin .25s ease-out}
+.xyzp b{font-size:14px}.xyzp span{font-size:13px;color:rgba(255,255,255,.8)}
+@keyframes xin{from{opacity:0;transform:translate(-14px,-50%)}}
+@keyframes xin2{from{opacity:0;transform:translateY(-8px)}}
+@media (max-width:760px){.xyzp{left:0;top:calc(100% + 16px);transform:none}.xyzp.on{animation-name:xin2}}

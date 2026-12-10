@@ -92,6 +92,14 @@ if(rm){hv.preload='none'}else{
  ['pointerdown','keydown','touchend'].forEach(function(ev){document.addEventListener(ev,first)});
  new IntersectionObserver(function(es){if(es[0].isIntersecting)pl();else hv.pause()}).observe($('top'))}
 
+// interactive XYZ logo: tap a circle to slide out its line (edit the text here)
+var XYZ={z:{c:'var(--a)',n:'Muxbite Z',t:'Merch drops and gear.'},y:{c:'var(--b)',n:'Muxbite Y',t:'Tech builds and tutorials.'},x:{c:'var(--g)',n:'Muxbite X',t:'Gameplay and live runs.'},m:{c:'var(--ink)',n:'Muxbite',t:'Gamer and developer.'}},xyzp=$('xyzp'),xcur=null;
+function xyzSet(k){xcur=k;var d=k&&XYZ[k];xyzp.classList.remove('on');if(d){xyzp.style.setProperty('--c',d.c);xyzp.innerHTML='<b>'+d.n+'</b><span>'+d.t+'</span>';void xyzp.offsetWidth;xyzp.classList.add('on')}
+ document.querySelectorAll('.xb').forEach(function(x){var on=x.dataset.k===k;x.classList.toggle('on',on);x.setAttribute('aria-expanded',on)})}
+document.querySelectorAll('.xb').forEach(function(b){b.onclick=function(e){e.stopPropagation();try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}xyzSet(xcur===b.dataset.k?null:b.dataset.k)}});
+document.addEventListener('pointerdown',function(e){if(xcur&&!e.target.closest('.mk2'))xyzSet(null)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&xcur)xyzSet(null)});
+
 // app shell: splash, bottom tab bar, more sheet, scroll-spy
 function os(o){$('sheet').classList.toggle('on',o);$('scrim').classList.toggle('on',o)}
 var vib=function(){try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
