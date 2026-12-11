@@ -114,3 +114,5 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}#toast{bottom:c
 @keyframes xin{from{opacity:0;transform:translate(-14px,-50%)}}
 @keyframes xin2{from{opacity:0;transform:translateY(-8px)}}
 @media (max-width:760px){.xyzp{left:0;top:calc(100% + 16px);transform:none}.xyzp.on{animation-name:xin2}}
+#artbtn{display:none}
+@media (max-width:760px){#artbtn{display:inline-block}#theme{display:none}}
