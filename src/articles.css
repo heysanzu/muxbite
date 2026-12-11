@@ -20,3 +20,16 @@ body{padding-bottom:0}
 .art .src a{text-decoration:underline;text-underline-offset:3px}.art .src a:hover{color:var(--ink)}
 .art .share{font-size:12px}
 .empty{color:var(--mut);padding:20px 0 60px}
+
+/* category tags */
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 6px}
+.ft{display:inline-flex;align-items:center;gap:8px;font:500 14px var(--f);padding:9px 16px;border-radius:100px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s,color .15s,transform .1s}
+.ft::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dot,var(--mut))}
+.ft[data-t="All"]::before{display:none}
+.ft[data-t="Releases"]{--dot:var(--g)}.ft[data-t="Awards"]{--dot:var(--a)}.ft[data-t="Updates"]{--dot:var(--b)}.ft[data-t="Hardware"]{--dot:#8a8a8a}.ft[data-t="Quick hits"]{--dot:var(--ink)}
+.ft:hover{border-color:var(--ink)}.ft:active{transform:scale(.96)}
+.ft .n{font-size:12px;opacity:.55}
+.ft.on{background:var(--ink);color:var(--invt);border-color:var(--ink)}
+.ft.on[data-t="Quick hits"]::before{background:var(--invt)}
+.ft:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+@media (max-width:760px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 8px}.chips::-webkit-scrollbar{display:none}}

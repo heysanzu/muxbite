@@ -4,6 +4,7 @@ function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');setTime
 root.dataset.theme=ls('mb-theme2')||'light';
 $('theme').onclick=function(){root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';ls('mb-theme2',root.dataset.theme)};
 // filter by category
+document.querySelectorAll('#achips .ft').forEach(function(b){var t=b.dataset.t,n=document.querySelectorAll(t==='All'?'.art':'.art[data-tag="'+t+'"]').length;b.insertAdjacentHTML('beforeend','<span class="n">'+n+'</span>')});
 document.querySelectorAll('#achips .ft').forEach(function(b){b.onclick=function(){
  document.querySelectorAll('#achips .ft').forEach(function(x){x.classList.toggle('on',x===b)});
  var n=0;document.querySelectorAll('.art').forEach(function(a){var show=b.dataset.t==='All'||a.dataset.tag===b.dataset.t;a.classList.toggle('hide',!show);if(show)n++});
