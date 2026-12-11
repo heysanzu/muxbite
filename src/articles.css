@@ -33,3 +33,4 @@ body{padding-bottom:0}
 .ft.on[data-t="Quick hits"]::before{background:var(--invt)}
 .ft:focus-visible{outline:2px solid var(--b);outline-offset:2px}
 @media (max-width:760px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 8px}.chips::-webkit-scrollbar{display:none}}
+@media (max-width:760px){#theme{display:none}}
