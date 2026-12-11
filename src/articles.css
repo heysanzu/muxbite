@@ -1,0 +1,22 @@
+/* Muxbite Articles page */
+body{padding-bottom:0}
+.ah{padding:56px 0 20px}
+.ah h1{font:400 clamp(40px,8vw,88px)/1 var(--brand);margin:12px 0 16px}
+.lead2{color:var(--mut);max-width:640px;line-height:1.6;font-size:17px;margin-bottom:26px}
+.alist{display:grid;gap:22px;padding:10px 0 72px}
+.art{--ac:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:26px;position:relative;transition:border-color .2s,transform .2s}
+.art:hover{border-color:var(--ac);transform:translateY(-2px)}
+.art.feat{padding:34px}
+.art.hide{display:none}
+.am{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font:500 12px var(--f);color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.am .tg{color:var(--ink)}
+.am .tg::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.art h2{font:400 clamp(24px,3.6vw,40px)/1.1 var(--brand);margin:12px 0 16px}
+.art h2 a:hover{text-decoration:underline;text-underline-offset:5px}
+.art p{line-height:1.75;margin-bottom:12px;max-width:720px}
+.art .take{border-left:3px solid var(--ac);padding-left:14px;color:var(--mut)}
+.art .take b{color:var(--ink)}
+.art .src{font-size:13px;color:var(--mut);margin:16px 0 14px}
+.art .src a{text-decoration:underline;text-underline-offset:3px}.art .src a:hover{color:var(--ink)}
+.art .share{font-size:12px}
+.empty{color:var(--mut);padding:20px 0 60px}

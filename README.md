@@ -85,10 +85,13 @@ No frameworks, no build step. Just plain HTML, CSS and JavaScript.
 
 ```
 muxbite/
-├── index.html              page
+├── index.html              home page
+├── articles.html           Muxbite Articles (gaming news)
 ├── src/
 │   ├── style.css           styles
-│   └── script.js           behavior
+│   ├── script.js           behavior
+│   ├── articles.css        articles page styles
+│   └── articles.js         articles page behavior
 ├── assets/
 │   ├── muxbite.png            logo / favicon
 │   ├── banner.png             README banner
