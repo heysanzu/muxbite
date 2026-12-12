@@ -117,3 +117,15 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}#toast{bottom:c
 #artbtn{display:none}
 @media (max-width:760px){#artbtn{display:inline-block}#theme{display:none}}
 .row b{font:500 clamp(20px,3vw,30px) var(--f);letter-spacing:-.01em}
+/* games list as animated pill buttons */
+.rows{display:flex;flex-wrap:wrap;gap:12px;border-top:0}
+.row{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border:1px solid var(--line);border-radius:100px;background:var(--bg);color:var(--ink);transition:color .3s,border-color .3s,transform .15s}
+.row::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);transform:translateX(-101%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.row:hover{background:var(--bg);color:var(--invt);border-color:var(--ink);padding-left:20px}
+.row:hover::before{transform:none}
+.row:active{transform:scale(.96)}
+.row b{font:500 15px var(--f);letter-spacing:0}
+.row .gn{display:inline;font-size:12px;color:var(--mut);transition:color .3s}
+.row:hover .gn{color:color-mix(in srgb,var(--invt) 70%,transparent)}
+.row .w{display:inline-flex;margin:0;transition:transform .3s}
+.row:hover .w{color:var(--invt);transform:translate(3px,-3px)}
