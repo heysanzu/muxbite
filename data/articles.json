@@ -1,5 +1,47 @@
 [
   {
+    "id": "game-awards-2026",
+    "date": "2026-12-12",
+    "tag": "Awards",
+    "title": "GTA VI sweeps The Game Awards 2026",
+    "paragraphs": [
+      "Grand Theft Auto VI won Game of the Year at The Game Awards on December 10 in Los Angeles, three weeks after its November 19 release. It took eight trophies from nine nominations, including Game Direction, Narrative, Score and Music, Audio Design, Action/Adventure and Performance for Manni L. Perez, plus the fan-voted Players’ Voice award. The one category it lost was Art Direction, which went to The Legend of Zelda: Ocarina of Time.",
+      "That makes GTA VI the most decorated game in the show’s history, with 10 Game Awards in total once its two earlier Most Anticipated Game wins are counted. It is also Rockstar’s first Game of the Year win.",
+      "Other winners included Phantom Blade Zero (Best Action Game), The Blood of Dawnwalker (Best RPG), Big Walk (Best Multiplayer and Games for Impact), Pokémon Pokopia (Best Family and Best Sim/Strategy), Mina the Hollower (Best Independent Game), The Witcher 3: Wild Hunt (Best Ongoing Game), League of Legends (Best Esports Game) and IShowSpeed (Content Creator of the Year)."
+    ],
+    "sources": [
+      [
+        "Variety",
+        "https://variety.com/2026/gaming/awards/game-awards-2026-winners-list-1236968937/"
+      ],
+      [
+        "Video Games Chronicle",
+        "https://www.videogameschronicle.com/news/the-game-awards-2026-complete-list-of-winners-as-gta-6-wins-game-of-the-year-and-7-more-awards/"
+      ],
+      [
+        "GameSpot",
+        "https://www.gamespot.com/articles/the-game-awards-2026-winners-nominees/"
+      ]
+    ]
+  },
+  {
+    "id": "silksong-sea-of-sorrow",
+    "date": "2026-12-12",
+    "tag": "Updates",
+    "title": "Silksong’s free Sea of Sorrow expansion is out now",
+    "paragraphs": [
+      "Team Cherry released Sea of Sorrow, a free expansion for Hollow Knight: Silksong, on December 11 on all platforms. The studio has framed it as a major addition rather than a small patch, and all new Silksong content is free.",
+      "Gaming outlets reported on December 12 that PC player counts jumped as the expansion went live. Silksong first launched on September 4, 2025, and this is the first expansion for the game.",
+      "For players who put it down months ago, this is a good moment to come back."
+    ],
+    "sources": [
+      [
+        "Instant Gaming News",
+        "https://news.instant-gaming.com/en/articles/14681-hollow-knight-silksong-has-already-surpassed-500-000-concurrent-players-on-steam"
+      ]
+    ]
+  },
+  {
     "id": "gta-vi-record-launch",
     "date": "2026-12-11",
     "tag": "Releases",
@@ -39,31 +81,6 @@
       [
         "Netzwelt (German)",
         "https://www.netzwelt.de/news/262003-gta-6-pc-rockstar-updates-deuten-frueheren-steam-release-hin.html"
-      ]
-    ]
-  },
-  {
-    "id": "game-awards-2026",
-    "date": "2026-12-11",
-    "tag": "Awards",
-    "title": "The Game Awards 2026: GTA VI leads the field",
-    "paragraphs": [
-      "The Game Awards 2026 took place on December 10 at the Peacock Theater in Los Angeles, with a stream on more than 40 platforms, including Disney+ for the first time in the US.",
-      "The Game of the Year nominees were 007 First Light, Control Resonant, Grand Theft Auto VI, Phantom Blade Zero, Resident Evil Requiem and The Legend of Zelda: Ocarina of Time. GTA VI led with eight nominations, Control Resonant and Resident Evil Requiem had six each, and Phantom Blade Zero had five. Nintendo was the most nominated publisher, with 12.",
-      "Winners are decided 90% by a jury and 10% by fan votes. This year also added a new Best User Creation category for mods and community-made experiences. For the full winners list, see the official Game Awards site."
-    ],
-    "sources": [
-      [
-        "Gematsu",
-        "https://gematsu.com/2026/11/the-game-awards-2026-nominees-announced"
-      ],
-      [
-        "Dot Esports",
-        "https://dotesports.com/general/news/the-game-awards-2026-date-announcements-nominees"
-      ],
-      [
-        "The Game Awards",
-        "https://thegameawards.com"
       ]
     ]
   },

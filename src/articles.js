@@ -48,6 +48,7 @@ function loadArticles(){
   ALL=list.map(function(a,i){a._i=i;return a}).filter(function(a){return a.date<=t}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:a._i-b._i});
   var id=decodeURIComponent((location.hash||'').slice(1));if(id&&ALL.some(function(a){return a.id===id}))shown=ALL.length;
   buildFilters();render();addSchema();
+  var up=$('upd');if(up&&ALL.length)up.textContent=' Updated '+fmt(ALL[0].date)+'.';
   if(id){var el=document.getElementById(id);if(el)setTimeout(function(){el.scrollIntoView()},50)}
  }).catch(function(){$('alist').innerHTML='<p class="empty">Couldn’t load the articles. Please refresh.</p>'})}
 $('more').onclick=function(){shown+=PAGE;render()};
