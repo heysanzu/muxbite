@@ -33,30 +33,37 @@ function buildFilters(){
  var tags=['All'].concat(ORDER.filter(function(t){return ALL.some(function(a){return a.tag===t})}));
  var c=$('achips');c.innerHTML='';
  tags.forEach(function(t,i){var n=t==='All'?ALL.length:ALL.filter(function(a){return a.tag===t}).length,b=document.createElement('button');
-  b.className='ft'+(i?'':' on');b.dataset.t=t;b.innerHTML=esc(t)+'<span class="n">'+n+'</span>';
+  b.className='ft'+(t===fTag?' on':'');b.dataset.t=t;b.innerHTML=esc(t)+'<span class="n">'+n+'</span>';
   b.onclick=function(){fTag=t;shown=PAGE;c.querySelectorAll('.ft').forEach(function(x){x.classList.toggle('on',x===b)});render()};c.appendChild(b)});
  var months=[];ALL.forEach(function(a){var m=monthOf(a.date);if(months.indexOf(m)<0)months.push(m)});
  if(months.length>1){var s=$('amonth');s.innerHTML='<option>All</option>'+months.map(function(m){return '<option>'+esc(m)+'</option>'}).join('');
-  s.options[0].textContent='All dates';s.options[0].value='All';s.onchange=function(){fMonth=s.value;shown=PAGE;render()};$('mf').hidden=false}}
+  s.options[0].textContent='All dates';s.options[0].value='All';if(months.indexOf(fMonth)<0)fMonth='All';s.value=fMonth;s.onchange=function(){fMonth=s.value;shown=PAGE;render()};$('mf').hidden=false}}
 function addSchema(){
  var ld={'@context':'https://schema.org','@type':'Blog',name:'Muxbite Articles',url:'https://muxbite.com/articles.html',publisher:{'@type':'Person',name:'Muxbite'},
   blogPost:ALL.map(function(a){return {'@type':'BlogPosting',headline:a.title,datePublished:a.date,author:{'@type':'Person',name:'Muxbite'},url:'https://muxbite.com/articles.html#'+a.id}})};
  var s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify(ld);document.head.appendChild(s)}
-function loadArticles(){
- fetch('data/articles.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(list){
-  var t=todayStr();
-  ALL=list.map(function(a,i){a._i=i;return a}).filter(function(a){return a.date<=t}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:a._i-b._i});
-  var id=decodeURIComponent((location.hash||'').slice(1));if(id&&ALL.some(function(a){return a.id===id}))shown=ALL.length;
-  buildFilters();render();addSchema();
-  var up=$('upd');if(up&&ALL.length)up.textContent=' Updated '+fmt(ALL[0].date)+'.';
-  if(id){var el=document.getElementById(id);if(el)setTimeout(function(){el.scrollIntoView()},50)}
- }).catch(function(){$('alist').innerHTML='<p class="empty">Couldn’t load the articles. Please refresh.</p>'})}
+var SIG='';
+function loadArticles(first){
+ fetch('data/articles.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(list){
+  var t=todayStr(),next=list.map(function(a,i){a._i=i;return a}).filter(function(a){return a.date<=t}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:a._i-b._i}),
+   sig=next.map(function(a){return a.id+a.date+a.title}).join('|');
+  if(!first&&sig===SIG)return;
+  SIG=sig;ALL=next;
+  if(fTag!=='All'&&!ALL.some(function(a){return a.tag===fTag}))fTag='All';
+  var id=decodeURIComponent((location.hash||'').slice(1));if(first&&id&&ALL.some(function(a){return a.id===id}))shown=ALL.length;
+  buildFilters();render();
+  if(first){addSchema();if(id){var el=document.getElementById(id);if(el)setTimeout(function(){el.scrollIntoView()},50)}}
+ }).catch(function(){if(first)$('alist').innerHTML='<p class="empty">Couldn’t load the articles. Please refresh.</p>'})}
 $('more').onclick=function(){shown+=PAGE;render()};
-loadArticles();
+loadArticles(true);
+// always fresh: check again when the tab is shown again and every 10 minutes
+document.addEventListener('visibilitychange',function(){if(!document.hidden)loadArticles(false)});
+window.addEventListener('pageshow',function(e){if(e.persisted)loadArticles(false)});
+setInterval(function(){if(!document.hidden)loadArticles(false)},600000);
 
 // trending headlines (filled by the daily job; section stays hidden until there are some)
 function ago(iso){var m=Math.round((Date.now()-new Date(iso))/60000);if(isNaN(m))return '';if(m<60)return Math.max(1,m)+' min ago';var h=Math.round(m/60);if(h<24)return h+' h ago';var d=Math.round(h/24);return d+(d===1?' day ago':' days ago')}
-fetch('data/headlines.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
+fetch('data/headlines.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
  var items=(d&&d.items||[]).slice(0,10);if(!items.length)return;
  $('hl').innerHTML=items.map(function(i){return '<li><a href="'+esc(i.link)+'" target="_blank" rel="noopener nofollow"><span class="t">'+esc(i.title)+'</span><span class="m">'+esc(i.source)+' · '+ago(i.date)+'</span></a></li>'}).join('');
  $('hlnote').textContent='Headlines from gaming sites, refreshed every morning. Each link goes to the original publisher.';
