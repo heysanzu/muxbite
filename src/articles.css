@@ -34,3 +34,15 @@ body{padding-bottom:0}
 .ft:focus-visible{outline:2px solid var(--b);outline-offset:2px}
 @media (max-width:760px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 8px}.chips::-webkit-scrollbar{display:none}}
 @media (max-width:760px){#theme{display:none}}
+/* load more, archive, headlines */
+.mf{display:inline-flex;align-items:center;gap:10px;margin-top:14px;font:500 14px var(--f);color:var(--mut)}
+.mf select{font:500 14px var(--f);padding:9px 14px;border-radius:100px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.more{text-align:center;padding:0 0 56px}.more .ib{padding:12px 26px;font-size:14px}
+.hl{border-top:1px solid var(--line);padding:48px 0 72px}
+.hl h2{font:400 clamp(28px,4vw,44px)/1 var(--brand);margin:0 0 10px}
+.hlnote{color:var(--mut);font-size:14px;margin-bottom:22px}
+.hl ul{list-style:none;border-top:1px solid var(--line)}.hl li{border-bottom:1px solid var(--line)}
+.hl li a{display:flex;gap:18px;justify-content:space-between;align-items:baseline;padding:15px 6px;transition:background .15s,padding .15s}
+.hl li a:hover{background:var(--card);padding-left:14px}
+.hl .t{font-weight:500;line-height:1.4}.hl .m{color:var(--mut);font-size:13px;white-space:nowrap}
+@media (max-width:760px){.hl li a{flex-direction:column;gap:4px}}

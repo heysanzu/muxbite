@@ -99,6 +99,13 @@ muxbite/
 │   ├── muxbiteVideo-mobile.mp4  hero video (phones)
 │   ├── muxbiteVideoPoster.jpg   hero poster frame
 │   └── merch/                 real merch PNGs (see its README)
+├── data/
+│   ├── articles.json       all articles (sorted by date automatically)
+│   ├── headlines.json      daily trending headlines
+│   └── README.md           how to add or schedule an article
+├── tools/
+│   ├── fetch_headlines.py  daily headlines collector
+│   └── headlines.yml       daily job (copy to .github/workflows/)
 ├── manifest.webmanifest    app install info
 └── sw.js                   offline support
 ```
