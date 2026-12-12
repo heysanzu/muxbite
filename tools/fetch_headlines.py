@@ -14,10 +14,9 @@ FEEDS = [
     ("Rock Paper Shotgun", "https://www.rockpapershotgun.com/feed"),
     ("GameSpot", "https://www.gamespot.com/feeds/news/"),
     ("IGN", "https://feeds.feedburner.com/ign/news"),
-    ("Polygon", "https://www.polygon.com/rss/index.xml"),
     ("Dot Esports", "https://dotesports.com/feed"),
 ]
-PER_FEED, MAX_ITEMS = 6, 12
+PER_FEED, MAX_ITEMS, MAX_PER_SOURCE = 6, 12, 3
 UA = {"User-Agent": "Mozilla/5.0 (compatible; MuxbiteHeadlines/1.0; +https://muxbite.com)"}
 
 def local(tag):
@@ -74,12 +73,14 @@ def main():
             allitems += got
         except Exception as e:
             print(f"{name}: skipped ({e})")
-    seen, items = set(), []
+    seen, items, per = set(), [], {}
     for it in sorted(allitems, key=lambda x: x["date"], reverse=True):
         k = it["title"].lower()
-        if k not in seen:
-            seen.add(k)
-            items.append(it)
+        if k in seen or per.get(it["source"], 0) >= MAX_PER_SOURCE:
+            continue
+        seen.add(k)
+        per[it["source"]] = per.get(it["source"], 0) + 1
+        items.append(it)
     items = items[:MAX_ITEMS]
     if not items:
         print("No headlines fetched; keeping the existing file.")
