@@ -1,1 +1,33 @@
+name: Update gaming headlines
 
+on:
+  schedule:
+    - cron: '30 1 * * *'   # every day at 07:00 India time
+  workflow_dispatch:       # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  headlines:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch headlines
+        run: python tools/fetch_headlines.py
+      - name: Commit and redeploy if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "$(git status --porcelain data/headlines.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/headlines.json
+            git commit -m "Update gaming headlines"
+            git push
+            gh workflow run static.yml
+          fi
