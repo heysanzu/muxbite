@@ -46,3 +46,7 @@ body{padding-bottom:0}
 .hl li a:hover{background:var(--card);padding-left:14px}
 .hl .t{font-weight:500;line-height:1.4}.hl .m{color:var(--mut);font-size:13px;white-space:nowrap}
 @media (max-width:760px){.hl li a{flex-direction:column;gap:4px}}
+/* trending now: sits at the top of the page */
+.ah .hl{border-top:0;padding:6px 0 26px}
+.ah .hl h2{font:400 clamp(22px,3vw,30px)/1 var(--brand);margin:0 0 8px}
+.ah .hlnote{margin-bottom:14px}

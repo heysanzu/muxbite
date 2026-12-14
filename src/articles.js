@@ -64,7 +64,7 @@ setInterval(function(){if(!document.hidden)loadArticles(false)},600000);
 // trending headlines (filled by the daily job; section stays hidden until there are some)
 function ago(iso){var m=Math.round((Date.now()-new Date(iso))/60000);if(isNaN(m))return '';if(m<60)return Math.max(1,m)+' min ago';var h=Math.round(m/60);if(h<24)return h+' h ago';var d=Math.round(h/24);return d+(d===1?' day ago':' days ago')}
 fetch('data/headlines.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
- var items=(d&&d.items||[]).slice(0,10);if(!items.length)return;
+ var items=(d&&d.items||[]).slice(0,6);if(!items.length)return;
  $('hl').innerHTML=items.map(function(i){return '<li><a href="'+esc(i.link)+'" target="_blank" rel="noopener nofollow"><span class="t">'+esc(i.title)+'</span><span class="m">'+esc(i.source)+' · '+ago(i.date)+'</span></a></li>'}).join('');
  $('hlnote').textContent='Headlines from gaming sites, refreshed every morning. Each link goes to the original publisher.';
  $('hlsec').hidden=false}).catch(function(){});
