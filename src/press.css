@@ -1,0 +1,31 @@
+/* Muxbite press kit */
+body{padding-bottom:0}
+.ph{padding:56px 0 24px}
+.ph h1{font:400 clamp(48px,10vw,110px)/1 var(--brand);margin:12px 0 22px}
+.ps{padding:36px 0;border-top:1px solid var(--line)}
+.ps h2{font:400 clamp(26px,4vw,40px)/1 var(--brand);margin:0 0 20px}
+.bio{line-height:1.75;max-width:720px;margin-bottom:16px;font-size:17px}
+.tl{margin-top:20px;color:var(--mut)}
+.ml{text-decoration:underline;text-underline-offset:4px;font-size:20px}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.facts div{background:var(--bg);padding:16px 18px}
+.facts dt{font:500 11px var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.facts dd{font-weight:500}
+.lgrid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.lg .pv{aspect-ratio:16/10;border-radius:10px;background:var(--card);display:grid;place-items:center;padding:14px;margin-bottom:6px}
+.lg .pv img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.lg h3{font:500 16px var(--f);margin:6px 0 8px}
+.lg .btn{align-self:flex-start;padding:10px 18px;font-size:14px}
+.note{color:var(--mut);font-size:14px;margin-top:14px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.sw{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-family:var(--f);cursor:pointer;text-align:left;transition:border-color .15s,transform .1s}
+.sw:hover{border-color:var(--ink)}.sw:active{transform:scale(.97)}
+.sw .chip{width:100%;height:56px;border-radius:8px;background:var(--c);border:1px solid var(--line);margin-bottom:8px}
+.sw small{color:var(--mut)}
+.fonts{display:flex;gap:40px;flex-wrap:wrap;margin-top:28px}
+.fonts small{display:block;font:500 11px var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.fm{font:400 40px var(--brand)}.fb{font:500 28px var(--f)}
+.hands{display:flex;gap:10px;flex-wrap:wrap}
+.hands a{padding:10px 18px;border:1px solid var(--line);border-radius:100px;font-weight:500;font-size:14px;transition:border-color .15s,background .15s}
+.hands a:hover{border-color:var(--ink);background:var(--card)}
+@media (max-width:760px){#theme{display:none}}

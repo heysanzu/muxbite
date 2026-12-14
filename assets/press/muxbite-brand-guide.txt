@@ -1,0 +1,36 @@
+MUXBITE BRAND GUIDE
+===================
+
+Name: Muxbite (write it as "Muxbite", not all capitals)
+Tagline: Create without limits. Play hard, Rep what you build.
+One-liner: Muxbite is a gamer and developer.
+
+Short bio
+---------
+Muxbite is a gamer and developer who makes gameplay videos, tech builds and community content in Hindi and English. The channel plays FPS, battle royale and racing games. Official merch and every official account are listed at https://muxbite.com
+
+Colors
+------
+Black   #0B0B0B
+White   #FFFFFF
+Grey    #666666
+Green   #4A8522
+Blue    #1D4999
+Amber   #D29500
+
+Fonts
+-----
+Branding and headings: Magneto
+Body text and UI: Product Sans
+
+Official handles (all @muxbite)
+-------------------------------
+YouTube    https://www.youtube.com/@muxbite
+Instagram  https://www.instagram.com/muxbite
+X          https://x.com/muxbite
+Facebook   https://www.facebook.com/muxbite
+Threads    https://www.threads.net/@muxbite
+
+Contact
+-------
+muxbite@gmail.com

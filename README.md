@@ -77,10 +77,14 @@ Tap <b>Install</b> in the top bar. On iPhone: Share → Add to Home Screen.
 muxbite/
 ├── index.html              home page
 ├── articles.html           Muxbite Articles (trending headlines)
+├── press.html              press kit (logos, bio, contact)
+├── 404.html                "Game over" page not found
 ├── src/
 │   ├── style.css           styles
 │   ├── script.js           behavior
 │   ├── articles.css        articles page styles
+│   ├── press.css           press kit styles
+│   ├── press.js            press kit behavior
 │   └── articles.js         articles page behavior
 ├── assets/
 │   ├── muxbite.png            logo / favicon
@@ -88,6 +92,8 @@ muxbite/
 │   ├── muxbiteVideo.mp4       hero video (desktop)
 │   ├── muxbiteVideo-mobile.mp4  hero video (phones)
 │   ├── muxbiteVideoPoster.jpg   hero poster frame
+│   ├── share.png              link preview image (1200x630)
+│   ├── press/                 press kit files and zip
 │   └── merch/                 real merch PNGs (see its README)
 ├── data/
 │   ├── headlines.json      daily trending headlines

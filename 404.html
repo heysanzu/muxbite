@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Game over — page not found | Muxbite</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/assets/muxbite.png">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Racing+Sans+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/style.css">
+<style>
+body{min-height:100svh;display:flex;flex-direction:column;padding-bottom:0}
+.e{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px}
+.e .logo{font-size:24px;margin-bottom:40px}
+.e .code{font:500 14px var(--f);letter-spacing:.2em;color:var(--mut);margin-bottom:10px}
+.e h1{font:400 clamp(56px,14vw,150px)/1 var(--brand);margin:0 0 14px;animation:blink 1.6s steps(1) infinite}
+@keyframes blink{0%,86%{opacity:1}87%,92%{opacity:.35}93%,100%{opacity:1}}
+.e p{color:var(--mut);font-size:18px;margin-bottom:30px}
+.e .btns{justify-content:center;margin:0}
+.e small{margin-top:34px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){.e h1{animation:none}}
+</style>
+<script>try{var t=localStorage.getItem('mb-theme2');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<main class="e">
+  <a class="logo" href="/">Muxbite</a>
+  <span class="code">ERROR 404</span>
+  <h1>Game over</h1>
+  <p>This page doesn’t exist. Want to try again?</p>
+  <div class="btns">
+    <a class="btn g" href="/">Try again</a>
+    <a class="btn" href="/articles.html">Trending news</a>
+  </div>
+  <small>Create without limits. Play hard, Rep what you build.</small>
+</main>
+</body>
+</html>
