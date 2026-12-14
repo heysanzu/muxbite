@@ -77,14 +77,14 @@ Tap <b>Install</b> in the top bar. On iPhone: Share → Add to Home Screen.
 muxbite/
 ├── index.html              home page
 ├── articles.html           Muxbite Articles (trending headlines)
-├── press.html              press kit (logos, bio, contact)
+├── videos.html             latest YouTube videos (auto-updated)
 ├── 404.html                "Game over" page not found
 ├── src/
 │   ├── style.css           styles
 │   ├── script.js           behavior
 │   ├── articles.css        articles page styles
-│   ├── press.css           press kit styles
-│   ├── press.js            press kit behavior
+│   ├── videos.css          videos page styles
+│   ├── videos.js           videos page behavior
 │   └── articles.js         articles page behavior
 ├── assets/
 │   ├── muxbite.png            logo / favicon
@@ -93,13 +93,13 @@ muxbite/
 │   ├── muxbiteVideo-mobile.mp4  hero video (phones)
 │   ├── muxbiteVideoPoster.jpg   hero poster frame
 │   ├── share.png              link preview image (1200x630)
-│   ├── press/                 press kit files and zip
 │   └── merch/                 real merch PNGs (see its README)
 ├── data/
 │   ├── headlines.json      daily trending headlines
+│   ├── videos.json         latest YouTube videos
 │   └── README.md           about the data folder
 ├── tools/
-│   ├── fetch_headlines.py  daily headlines collector
+│   ├── fetch_headlines.py  daily headlines + videos collector
 │   └── headlines.yml       daily job (live copy in .github/workflows/)
 ├── manifest.webmanifest    app install info
 └── sw.js                   offline support
@@ -110,7 +110,7 @@ muxbite/
 <p>
   <a href="mailto:muxbite@gmail.com?subject=Sponsorship%20enquiry"><img src="https://img.shields.io/badge/Sponsor-D29500?style=for-the-badge" alt="Sponsor"></a>
   <a href="mailto:muxbite@gmail.com?subject=Dev%20project"><img src="https://img.shields.io/badge/Dev%20project-1D4999?style=for-the-badge" alt="Dev project"></a>
-  <a href="mailto:muxbite@gmail.com?subject=Press%20kit"><img src="https://img.shields.io/badge/Press%20kit-4A8522?style=for-the-badge" alt="Press kit"></a>
+  <a href="mailto:muxbite@gmail.com?subject=Press%20enquiry"><img src="https://img.shields.io/badge/Press-4A8522?style=for-the-badge" alt="Press"></a>
 </p>
 
 ---

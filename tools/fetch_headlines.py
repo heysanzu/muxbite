@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
-"""Collects the latest gaming headlines from public RSS/Atom feeds into data/headlines.json.
-Only titles, links, source names and dates are stored (no article text)."""
+"""Daily collector.
+1) Gaming headlines from public RSS/Atom feeds -> data/headlines.json (titles, links, sources, dates only).
+2) Latest Muxbite videos from the YouTube channel feed -> data/videos.json."""
 import json, sys, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "data" / "headlines.json"
+DATA = Path(__file__).resolve().parent.parent / "data"
+OUT = DATA / "headlines.json"
+VIDEOS_OUT = DATA / "videos.json"
+CHANNEL_ID = "UCn64ljouWtmBO8Dp2-FW4nQ"  # @muxbite
+VIDEOS_FEED = f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL_ID}"
+MAX_VIDEOS = 12
 FEEDS = [
     ("PC Gamer", "https://www.pcgamer.com/rss/"),
     ("GamesRadar", "https://www.gamesradar.com/rss/"),
@@ -64,6 +70,46 @@ def fetch(url):
     with urllib.request.urlopen(req, timeout=20) as r:
         return r.read()
 
+def parse_videos(xml_bytes):
+    root = ET.fromstring(xml_bytes)
+    out = []
+    for entry in root.iter():
+        if local(entry.tag) != "entry":
+            continue
+        vid = title = date = None
+        for ch in entry:
+            n = local(ch.tag)
+            if n == "videoId":
+                vid = (ch.text or "").strip()
+            elif n == "title":
+                title = " ".join((ch.text or "").split())
+            elif n == "published":
+                date = parse_date(ch.text)
+        if vid and title:
+            out.append({"id": vid, "title": title,
+                        "link": f"https://www.youtube.com/watch?v={vid}",
+                        "thumb": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+                        "date": (date or datetime.now(timezone.utc)).isoformat(timespec="seconds")})
+    out.sort(key=lambda x: x["date"], reverse=True)
+    return out[:MAX_VIDEOS]
+
+def update_videos():
+    try:
+        items = parse_videos(fetch(VIDEOS_FEED))
+    except Exception as e:
+        print(f"Videos: skipped ({e})")
+        return
+    if not items:
+        print("Videos: none found; keeping the existing file.")
+        return
+    old = json.loads(VIDEOS_OUT.read_text(encoding="utf-8")) if VIDEOS_OUT.exists() else {}
+    if old.get("items") == items:
+        print("Videos: no change.")
+        return
+    VIDEOS_OUT.write_text(json.dumps({"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "items": items},
+                                     ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Videos: wrote {len(items)}.")
+
 def main():
     allitems = []
     for name, url in FEEDS:
@@ -82,6 +128,7 @@ def main():
         per[it["source"]] = per.get(it["source"], 0) + 1
         items.append(it)
     items = items[:MAX_ITEMS]
+    update_videos()
     if not items:
         print("No headlines fetched; keeping the existing file.")
         return 0
