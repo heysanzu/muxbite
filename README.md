@@ -71,17 +71,7 @@ Every official account is **@muxbite**.
 Tap <b>Install</b> in the top bar. On iPhone: Share → Add to Home Screen.
 </details>
 
-## Built with
-
-<p>
-  <img src="https://img.shields.io/badge/HTML5-0b0b0b?style=flat-square&logo=html5&logoColor=white" alt="HTML5">
-  <img src="https://img.shields.io/badge/CSS3-1D4999?style=flat-square&logo=css3&logoColor=white" alt="CSS3">
-  <img src="https://img.shields.io/badge/JavaScript-D29500?style=flat-square&logo=javascript&logoColor=white" alt="JavaScript">
-  <img src="https://img.shields.io/badge/PWA-4A8522?style=flat-square&logo=pwa&logoColor=white" alt="PWA">
-  <img src="https://img.shields.io/badge/GitHub%20Pages-0b0b0b?style=flat-square&logo=github&logoColor=white" alt="GitHub Pages">
-</p>
-
-No frameworks, no build step. Just plain HTML, CSS and JavaScript.
+## Project structure
 
 ```
 muxbite/
@@ -105,7 +95,7 @@ muxbite/
 │   └── README.md           how to add or schedule an article
 ├── tools/
 │   ├── fetch_headlines.py  daily headlines collector
-│   └── headlines.yml       daily job (copy to .github/workflows/)
+│   └── headlines.yml       daily job (live copy in .github/workflows/)
 ├── manifest.webmanifest    app install info
 └── sw.js                   offline support
 ```
