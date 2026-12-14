@@ -76,7 +76,7 @@ Tap <b>Install</b> in the top bar. On iPhone: Share → Add to Home Screen.
 ```
 muxbite/
 ├── index.html              home page
-├── articles.html           Muxbite Articles (gaming news)
+├── articles.html           Muxbite Articles (trending headlines)
 ├── src/
 │   ├── style.css           styles
 │   ├── script.js           behavior
@@ -90,9 +90,8 @@ muxbite/
 │   ├── muxbiteVideoPoster.jpg   hero poster frame
 │   └── merch/                 real merch PNGs (see its README)
 ├── data/
-│   ├── articles.json       all articles (sorted by date automatically)
 │   ├── headlines.json      daily trending headlines
-│   └── README.md           how to add or schedule an article
+│   └── README.md           about the data folder
 ├── tools/
 │   ├── fetch_headlines.py  daily headlines collector
 │   └── headlines.yml       daily job (live copy in .github/workflows/)
