@@ -2,7 +2,7 @@
 """Daily collector.
 1) Gaming headlines from public RSS/Atom feeds -> data/headlines.json (titles, links, sources, dates only).
 2) Latest Muxbite videos from the YouTube channel feed -> data/videos.json."""
-import json, os, sys, urllib.parse, urllib.request, xml.etree.ElementTree as ET
+import json, os, sys, time, urllib.error, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -10,6 +10,8 @@ from pathlib import Path
 DATA = Path(__file__).resolve().parent.parent / "data"
 OUT = DATA / "headlines.json"
 VIDEOS_OUT = DATA / "videos.json"
+KINDS_OUT = DATA / "video_kinds.json"   # remembers which videos are Shorts, so each one is checked only once
+SHORTS_URL = "https://www.youtube.com/shorts/{}"
 CHANNEL_ID = "UCn64ljouWtmBO8Dp2-FW4nQ"  # @muxbite
 VIDEOS_FEED = f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL_ID}"
 MAX_VIDEOS = 15          # the free YouTube feed only ever lists the newest 15
@@ -117,6 +119,43 @@ def fetch_all_videos_api(key):
     out.sort(key=lambda x: x["date"], reverse=True)
     return out[:MAX_VIDEOS_API]
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+def is_short(vid):
+    """YouTube serves /shorts/<id> only for Shorts (200); normal videos get redirected (3xx).
+    Returns True / False, or None when it can't tell (network error, rate limit)."""
+    req = urllib.request.Request(SHORTS_URL.format(vid), headers=UA, method="HEAD")
+    try:
+        with urllib.request.build_opener(_NoRedirect).open(req, timeout=15) as r:
+            return r.status == 200
+    except urllib.error.HTTPError as e:
+        return False if 300 <= e.code < 400 else None
+    except Exception:
+        return None
+
+def drop_shorts(items):
+    kinds = json.loads(KINDS_OUT.read_text(encoding="utf-8")) if KINDS_OUT.exists() else {}
+    before, checked = dict(kinds), 0
+    for v in items:
+        if v["id"] in kinds:
+            continue
+        if "#shorts" in v["title"].lower():
+            kinds[v["id"]] = "short"
+            continue
+        r = is_short(v["id"])
+        if r is None:
+            continue
+        kinds[v["id"]] = "short" if r else "video"
+        checked += 1
+        time.sleep(0.15)
+    if kinds != before:
+        KINDS_OUT.write_text(json.dumps(kinds, indent=0, sort_keys=True), encoding="utf-8")
+    kept = [v for v in items if kinds.get(v["id"]) != "short"]
+    print(f"Videos: {len(items) - len(kept)} Shorts removed, {len(kept)} kept ({checked} newly checked).")
+    return kept
+
 def update_videos():
     items = []
     key = os.environ.get("YOUTUBE_API_KEY", "").strip()
@@ -134,6 +173,10 @@ def update_videos():
             return
     if not items:
         print("Videos: none found; keeping the existing file.")
+        return
+    items = drop_shorts(items)
+    if not items:
+        print("Videos: only Shorts found; keeping the existing file.")
         return
     old = json.loads(VIDEOS_OUT.read_text(encoding="utf-8")) if VIDEOS_OUT.exists() else {}
     if old.get("items") == items:
