@@ -2,7 +2,7 @@
 """Daily collector.
 1) Gaming headlines from public RSS/Atom feeds -> data/headlines.json (titles, links, sources, dates only).
 2) Latest Muxbite videos from the YouTube channel feed -> data/videos.json."""
-import json, sys, urllib.request, xml.etree.ElementTree as ET
+import json, os, sys, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -12,7 +12,9 @@ OUT = DATA / "headlines.json"
 VIDEOS_OUT = DATA / "videos.json"
 CHANNEL_ID = "UCn64ljouWtmBO8Dp2-FW4nQ"  # @muxbite
 VIDEOS_FEED = f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL_ID}"
-MAX_VIDEOS = 12
+MAX_VIDEOS = 15          # the free YouTube feed only ever lists the newest 15
+MAX_VIDEOS_API = 500       # with an API key we page through the whole channel
+UPLOADS_PLAYLIST = "UU" + CHANNEL_ID[2:]
 FEEDS = [
     ("PC Gamer", "https://www.pcgamer.com/rss/"),
     ("GamesRadar", "https://www.gamesradar.com/rss/"),
@@ -93,12 +95,43 @@ def parse_videos(xml_bytes):
     out.sort(key=lambda x: x["date"], reverse=True)
     return out[:MAX_VIDEOS]
 
+def fetch_all_videos_api(key):
+    """Pages through the channel's uploads playlist (needs a free YouTube Data API key)."""
+    out, token = [], None
+    for _ in range(MAX_VIDEOS_API // 50):
+        q = {"part": "snippet,contentDetails", "playlistId": UPLOADS_PLAYLIST, "maxResults": 50, "key": key}
+        if token:
+            q["pageToken"] = token
+        data = json.loads(fetch("https://www.googleapis.com/youtube/v3/playlistItems?" + urllib.parse.urlencode(q)))
+        for it in data.get("items", []):
+            sn, cd = it.get("snippet", {}), it.get("contentDetails", {})
+            vid, title = cd.get("videoId") or sn.get("resourceId", {}).get("videoId"), " ".join((sn.get("title") or "").split())
+            if not vid or title in ("Private video", "Deleted video"):
+                continue
+            date = parse_date(cd.get("videoPublishedAt") or sn.get("publishedAt")) or datetime.now(timezone.utc)
+            out.append({"id": vid, "title": title, "link": f"https://www.youtube.com/watch?v={vid}",
+                        "thumb": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg", "date": date.isoformat(timespec="seconds")})
+        token = data.get("nextPageToken")
+        if not token:
+            break
+    out.sort(key=lambda x: x["date"], reverse=True)
+    return out[:MAX_VIDEOS_API]
+
 def update_videos():
-    try:
-        items = parse_videos(fetch(VIDEOS_FEED))
-    except Exception as e:
-        print(f"Videos: skipped ({e})")
-        return
+    items = []
+    key = os.environ.get("YOUTUBE_API_KEY", "").strip()
+    if key:
+        try:
+            items = fetch_all_videos_api(key)
+            print(f"Videos: {len(items)} from the YouTube API.")
+        except Exception as e:
+            print(f"Videos: API failed ({type(e).__name__}); using the free feed instead.")
+    if not items:
+        try:
+            items = parse_videos(fetch(VIDEOS_FEED))
+        except Exception as e:
+            print(f"Videos: skipped ({type(e).__name__})")
+            return
     if not items:
         print("Videos: none found; keeping the existing file.")
         return
