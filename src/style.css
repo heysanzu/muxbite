@@ -136,3 +136,5 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}#toast{bottom:c
 .row{width:100%;justify-content:space-between;padding:12px 16px}
 .row .gn{display:none}
 }
+.fq>button{font:600 16px var(--f)}
+@media (max-width:760px){.fq>button{font-size:15px;padding:16px 0}}
