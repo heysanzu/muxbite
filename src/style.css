@@ -138,3 +138,4 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}#toast{bottom:c
 }
 .fq>button{font:600 16px var(--f)}
 @media (max-width:760px){.fq>button{font-size:15px;padding:16px 0}}
+@media (max-width:1000px){.links{gap:14px;font-size:13px}}

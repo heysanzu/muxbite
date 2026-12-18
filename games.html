@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.className='js'</script>
+<title>Muxbite Play — Free Mini Games (Aim Trainer, Car Race)</title>
+<link rel="icon" type="image/png" href="assets/muxbite.png">
+<link rel="canonical" href="https://muxbite.com/games.html">
+<meta name="description" content="Play Muxbite's free browser mini games: Aim Trainer and Car Race. Beat your best score.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Muxbite">
+<meta property="og:title" content="Muxbite Play — Free Mini Games">
+<meta property="og:description" content="Aim Trainer and Car Race. Beat your best score.">
+<meta property="og:url" content="https://muxbite.com/games.html">
+<meta property="og:image" content="https://muxbite.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@muxbite">
+<meta name="twitter:image" content="https://muxbite.com/assets/share.png">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Racing+Sans+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/style.css">
+<link rel="stylesheet" href="src/games.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="index.html">Muxbite</a>
+  <div class="links"><a href="index.html">Home</a><a href="games.html" aria-current="page" style="color:var(--ink)">Play</a><a href="videos.html">Videos</a><a href="articles.html">Articles</a><a href="index.html#shop">Shop</a><a href="index.html#contact">Contact</a></div>
+  <div style="display:flex;gap:8px"><a class="ib" href="index.html">Home</a><button class="ib" id="theme">Theme</button></div>
+</nav>
+<main class="wrap">
+  <header class="gh">
+    <span class="tag">Muxbite Play</span>
+    <h1>Mini games</h1>
+    <div class="gtabs" role="tablist" aria-label="Choose a game">
+      <button class="ft on" role="tab" aria-selected="true" data-g="aim">Aim Trainer</button>
+      <button class="ft" role="tab" aria-selected="false" data-g="race">Car Race</button>
+    </div>
+  </header>
+
+  <section class="arena" id="g-aim">
+    <div class="stage">
+      <div id="bar"><i></i></div>
+      <div id="field"><div id="aimmsg"><b>Aim Trainer</b><span>Hit as many targets as you can in 30 seconds. They get smaller as you score.</span><em>Tap to start</em></div></div>
+    </div>
+    <div class="score">
+      <div><span>Score</span><b id="a-score">0</b></div>
+      <div><span>Time left</span><b id="a-time">30s</b></div>
+      <div><span>Accuracy</span><b id="a-acc">—</b></div>
+      <div><span>Best score</span><b id="a-best">—</b></div>
+    </div>
+  </section>
+
+  <section class="arena" id="g-race" hidden>
+    <div class="stage"><canvas id="race" width="300" height="400" aria-label="Car Race game"></canvas></div>
+    <div class="score">
+      <div><span>Distance</span><b id="r-score">0 m</b></div>
+      <div><span>Speed</span><b id="r-spd">1.0x</b></div>
+      <div><span>Best distance</span><b id="r-best">—</b></div>
+      <p class="help">Dodge the traffic. Use ← → or A / D. On a phone, tap the left or right side of the road.</p>
+    </div>
+  </section>
+</main>
+<div class="wrap"><footer><span><span class="logo">Muxbite</span> © 2026</span><span><a href="index.html">Home</a><a href="videos.html">Videos</a><a href="https://www.youtube.com/@muxbite">YouTube</a></span></footer></div>
+<div id="toast"></div>
+<script src="src/games.js" defer></script>
+</body>
+</html>
