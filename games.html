@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>document.documentElement.className='js'</script>
-<title>Muxbite Play — Free Mini Games (Aim Trainer, Car Race)</title>
+<title>Muxbite Play — Free Browser Games</title>
 <link rel="icon" type="image/png" href="assets/muxbite.png">
 <link rel="canonical" href="https://muxbite.com/games.html">
-<meta name="description" content="Play Muxbite's free browser mini games: Aim Trainer and Car Race. Beat your best score.">
+<meta name="description" content="Free browser games by Muxbite: Aim Trainer, Car Race, Snake, Flappy M, Memory Match and Code Typer. Play on any device.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Muxbite">
 <meta property="og:title" content="Muxbite Play — Free Mini Games">
-<meta property="og:description" content="Aim Trainer and Car Race. Beat your best score.">
+<meta property="og:description" content="Six free games for phone and desktop. Beat your best score.">
 <meta property="og:url" content="https://muxbite.com/games.html">
 <meta property="og:image" content="https://muxbite.com/assets/share.png">
 <meta property="og:image:width" content="1200">
@@ -31,37 +31,74 @@
   <div style="display:flex;gap:8px"><a class="ib" href="index.html">Home</a><button class="ib" id="theme">Theme</button></div>
 </nav>
 <main class="wrap">
-  <header class="gh">
-    <span class="tag">Muxbite Play</span>
-    <h1>Mini games</h1>
-    <div class="gtabs" role="tablist" aria-label="Choose a game">
-      <button class="ft on" role="tab" aria-selected="true" data-g="aim">Aim Trainer</button>
-      <button class="ft" role="tab" aria-selected="false" data-g="race">Car Race</button>
-    </div>
-  </header>
+  <div id="lib">
+    <header class="gh">
+      <span class="tag">Muxbite Play</span>
+      <h1>Play</h1>
+      <div class="gtabs" id="cats" role="group" aria-label="Game categories"></div>
+    </header>
+    <div class="gcards" id="gcards"></div>
+  </div>
 
-  <section class="arena" id="g-aim">
-    <div class="stage">
-      <div id="bar"><i></i></div>
-      <div id="field"><div id="aimmsg"><b>Aim Trainer</b><span>Hit as many targets as you can in 30 seconds. They get smaller as you score.</span><em>Tap to start</em></div></div>
-    </div>
-    <div class="score">
-      <div><span>Score</span><b id="a-score">0</b></div>
-      <div><span>Time left</span><b id="a-time">30s</b></div>
-      <div><span>Accuracy</span><b id="a-acc">—</b></div>
-      <div><span>Best score</span><b id="a-best">—</b></div>
-    </div>
-  </section>
+  <div id="player" hidden>
+    <div class="pbar"><button class="ib" id="back">All games</button><h2 id="ptitle"></h2></div>
 
-  <section class="arena" id="g-race" hidden>
-    <div class="stage"><canvas id="race" width="300" height="400" aria-label="Car Race game"></canvas></div>
-    <div class="score">
-      <div><span>Distance</span><b id="r-score">0 m</b></div>
-      <div><span>Speed</span><b id="r-spd">1.0x</b></div>
-      <div><span>Best distance</span><b id="r-best">—</b></div>
-      <p class="help">Dodge the traffic. Use ← → or A / D. On a phone, tap the left or right side of the road.</p>
-    </div>
-  </section>
+    <section class="arena" id="g-aim" hidden>
+      <div class="stage"><div id="bar"><i></i></div>
+        <div id="field"><div id="aimmsg"></div></div></div>
+      <div class="score">
+        <div><span>Score</span><b id="a-score">0</b></div><div><span>Time left</span><b id="a-time">30s</b></div>
+        <div><span>Accuracy</span><b id="a-acc">—</b></div><div><span>Best score</span><b id="a-best">—</b></div>
+      </div>
+    </section>
+
+    <section class="arena" id="g-race" hidden>
+      <div class="stage"><canvas id="race" width="300" height="400" aria-label="Car Race"></canvas></div>
+      <div class="score">
+        <div><span>Distance</span><b id="r-score">0 m</b></div><div><span>Speed</span><b id="r-spd">1.0x</b></div>
+        <div><span>Best distance</span><b id="r-best">—</b></div>
+        <p class="help">Dodge the traffic. Use ← → or A / D, or tap the left or right side of the road.</p>
+      </div>
+    </section>
+
+    <section class="arena" id="g-snake" hidden>
+      <div class="stage"><canvas id="snake" width="300" height="300" aria-label="Snake"></canvas>
+        <div class="dpad" id="dpad"><button data-d="u" aria-label="Up"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 6l7 12H5z" fill="currentColor"/></svg></button><button data-d="l" aria-label="Left"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 12l12-7v14z" fill="currentColor"/></svg></button><button data-d="r" aria-label="Right"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M18 12L6 5v14z" fill="currentColor"/></svg></button><button data-d="d" aria-label="Down"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 18L5 6h14z" fill="currentColor"/></svg></button></div></div>
+      <div class="score">
+        <div><span>Score</span><b id="s-score">0</b></div><div><span>Best score</span><b id="s-best">—</b></div>
+        <p class="help">Eat the green dots and don’t hit the walls or yourself. Arrow keys, WASD, swipe or the pad.</p>
+      </div>
+    </section>
+
+    <section class="arena" id="g-flappy" hidden>
+      <div class="stage"><canvas id="flappy" width="300" height="400" aria-label="Flappy M"></canvas></div>
+      <div class="score">
+        <div><span>Score</span><b id="f-score">0</b></div><div><span>Best score</span><b id="f-best">—</b></div>
+        <p class="help">Tap, click or press Space to flap. Fly through the gaps.</p>
+      </div>
+    </section>
+
+    <section class="arena" id="g-memory" hidden>
+      <div class="stage"><div id="mgrid" aria-label="Memory cards"></div></div>
+      <div class="score">
+        <div><span>Moves</span><b id="m-moves">0</b></div><div><span>Time</span><b id="m-time">0s</b></div>
+        <div><span>Best (fewest moves)</span><b id="m-best">—</b></div>
+        <button class="btn g" id="m-new" style="grid-column:1/-1">New game</button>
+      </div>
+    </section>
+
+    <section class="arena" id="g-type" hidden>
+      <div class="stage">
+        <div id="tsn" class="snip" aria-live="off"></div>
+        <textarea id="tin" rows="2" placeholder="Start typing here…" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="Type the code above"></textarea>
+      </div>
+      <div class="score">
+        <div><span>Speed</span><b id="t-wpm">0 wpm</b></div><div><span>Accuracy</span><b id="t-acc">—</b></div>
+        <div><span>Time</span><b id="t-time">0s</b></div><div><span>Best speed</span><b id="t-best">—</b></div>
+        <button class="btn g" id="t-new" style="grid-column:1/-1">New snippet</button>
+      </div>
+    </section>
+  </div>
 </main>
 <div class="wrap"><footer><span><span class="logo">Muxbite</span> © 2026</span><span><a href="index.html">Home</a><a href="videos.html">Videos</a><a href="https://www.youtube.com/@muxbite">YouTube</a></span></footer></div>
 <div id="toast"></div>

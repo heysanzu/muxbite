@@ -29,3 +29,45 @@ body{padding-bottom:0}
 .help{grid-column:1/-1;color:var(--mut);font-size:14px;line-height:1.6}
 @media (max-width:760px){#theme{display:none}.arena{grid-template-columns:1fr;gap:14px;margin-bottom:56px}.score b{font-size:22px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- game library (app-store style cards) ---- */
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin:24px 0 72px}
+.gcard{display:flex;flex-direction:column;gap:14px;border:1px solid var(--line);border-radius:20px;padding:18px;background:var(--bg);transition:border-color .2s,transform .2s;animation:up .4s both;animation-delay:calc(var(--i,0)*50ms)}
+.gcard:hover{border-color:var(--c);transform:translateY(-3px)}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.gtop{display:flex;gap:14px;align-items:center}
+.gicon{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:var(--c);color:#fff;flex-shrink:0}
+.gicon svg{width:32px;height:32px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gname{font-weight:700;font-size:17px;line-height:1.2}
+.gcat{color:var(--mut);font-size:13px;margin-top:3px}
+.gdesc{color:var(--mut);font-size:14px;line-height:1.55;flex:1}
+.gmeta{display:flex;gap:8px;flex-wrap:wrap}
+.gmeta span{font:500 12px var(--f);padding:4px 10px;border:1px solid var(--line);border-radius:100px;color:var(--mut)}
+.gmeta .bs{color:var(--ink);border-color:var(--c)}
+.gplay{width:100%;justify-content:center;padding:11px 18px;font-size:14px;border-radius:12px}
+.pbar{display:flex;align-items:center;gap:16px;padding:44px 0 4px}
+.pbar h2{font:400 clamp(26px,4vw,40px)/1 var(--brand);margin:0}
+.pbar .ib{padding:9px 16px;font-size:14px}
+.stage{display:flex;flex-direction:column;align-items:center}
+.stage #field,.stage #bar{width:100%}
+#snake,#flappy{display:block;width:100%;max-width:340px;height:auto;border:1px solid var(--line);border-radius:16px;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+.dpad{display:none;grid-template-columns:repeat(3,56px);grid-template-areas:". u ." "l . r" ". d .";gap:8px;margin-top:14px}
+.dpad button{height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:16px;cursor:pointer}
+.dpad button:active{background:var(--ink);color:var(--invt)}
+.dpad [data-d=u]{grid-area:u}.dpad [data-d=l]{grid-area:l}.dpad [data-d=r]{grid-area:r}.dpad [data-d=d]{grid-area:d}
+@media (pointer:coarse){.dpad{display:grid}}
+#mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:380px}
+.mc{aspect-ratio:1;border:0;background:none;padding:0;cursor:pointer;perspective:600px}
+.mc .in{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .35s}
+.mc.open .in,.mc.done .in{transform:rotateY(180deg)}
+.mc .fr,.mc .bk{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center}
+.mc .fr{background:var(--ink)}
+.mc .bk{background:var(--card);border:1px solid var(--line);transform:rotateY(180deg)}
+.mc.done .bk{border-color:var(--g)}
+.mc .bk svg{width:56%;height:56%}
+.mc:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+.snip{width:100%;font:500 clamp(15px,2.4vw,19px)/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--card);white-space:pre-wrap;word-break:break-word;min-height:96px}
+.snip .ok{color:var(--ink)}.snip .no{color:var(--a);text-decoration:underline}.snip .td{color:var(--mut)}.snip .cur{border-bottom:2px solid var(--g)}
+#tin{width:100%;margin-top:12px;font:500 16px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);resize:none}
+#tin:focus{outline:2px solid var(--g);outline-offset:1px}
+@media (max-width:760px){.gcards{grid-template-columns:1fr}.pbar{padding-top:28px}}

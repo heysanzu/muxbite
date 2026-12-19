@@ -77,7 +77,7 @@ Tap <b>Install</b> in the top bar. On iPhone: Share → Add to Home Screen.
 muxbite/
 ├── index.html              home page
 ├── articles.html           Muxbite Articles (trending headlines)
-├── games.html              Muxbite Play (mini games)
+├── games.html              Muxbite Play (game library)
 ├── videos.html             latest YouTube videos (auto-updated)
 ├── 404.html                "Game over" page not found
 ├── src/
@@ -85,7 +85,7 @@ muxbite/
 │   ├── script.js           behavior
 │   ├── articles.css        articles page styles
 │   ├── games.css           play page styles
-│   ├── games.js            mini games (Aim Trainer, Car Race)
+│   ├── games.js            six mini games (Aim Trainer, Car Race, Snake, Flappy M, Memory Match, Code Typer)
 │   ├── videos.css          videos page styles
 │   ├── videos.js           videos page behavior
 │   └── articles.js         articles page behavior
