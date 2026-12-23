@@ -139,3 +139,14 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}#toast{bottom:c
 .fq>button{font:600 16px var(--f)}
 @media (max-width:760px){.fq>button{font-size:15px;padding:16px 0}}
 @media (max-width:1000px){.links{gap:14px;font-size:13px}}
+/* footer: categories in columns */
+footer.fx{display:block;padding:48px 0 36px;font-size:14px;color:var(--mut)}
+.fx .fb{margin-bottom:30px}.fx .fb .logo{font-size:24px;color:var(--ink)}
+.fx .fb p{margin-top:8px;max-width:340px;line-height:1.55}
+.fx .fcols{display:grid;grid-template-columns:repeat(5,1fr);gap:30px 20px}
+.fx h4{font:500 11px var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 14px}
+.fx .fcols a{display:block;margin:0 0 10px;font-weight:500;color:var(--ink)}
+.fx .fcols a:hover{text-decoration:underline;text-underline-offset:3px}
+.fx .fbot{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);font-size:12px}
+@media (max-width:900px){.fx .fcols{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.fx .fcols{grid-template-columns:1fr 1fr;gap:26px 16px}.fx .fb{margin-bottom:24px}}

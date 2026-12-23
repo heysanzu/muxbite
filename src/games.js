@@ -160,3 +160,4 @@ addEventListener('keydown',function(e){if(!CUR)return;var k=e.key,id=CUR.id;
 document.addEventListener('visibilitychange',function(){if(document.hidden&&CUR&&(rOn||sOn||fOn))CUR.stop()});
 drawLib();
 var hid=(location.hash||'').slice(1);if(hid)openGame(hid);
+addEventListener('hashchange',function(){var h=(location.hash||'').slice(1);if(h)openGame(h);else if(CUR)closeGame()});
