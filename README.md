@@ -71,43 +71,6 @@ Every official account is **@muxbite**.
 Tap <b>Install</b> in the top bar. On iPhone: Share → Add to Home Screen.
 </details>
 
-## Project structure
-
-```
-muxbite/
-├── index.html              home page
-├── articles.html           Muxbite Articles (trending headlines)
-├── games.html              Muxbite Play (game library)
-├── videos.html             latest YouTube videos (auto-updated)
-├── 404.html                "Game over" page not found
-├── src/
-│   ├── style.css           styles
-│   ├── script.js           behavior
-│   ├── articles.css        articles page styles
-│   ├── games.css           play page styles
-│   ├── games.js            six mini games (Aim Trainer, Car Race, Snake, Flappy M, Memory Match, Code Typer)
-│   ├── videos.css          videos page styles
-│   ├── videos.js           videos page behavior
-│   └── articles.js         articles page behavior
-├── assets/
-│   ├── muxbite.png            logo / favicon
-│   ├── banner.png             README banner
-│   ├── muxbiteVideo.mp4       hero video (desktop)
-│   ├── muxbiteVideo-mobile.mp4  hero video (phones)
-│   ├── muxbiteVideoPoster.jpg   hero poster frame
-│   ├── share.png              link preview image (1200x630)
-│   └── merch/                 real merch PNGs (see its README)
-├── data/
-│   ├── headlines.json      daily trending headlines
-│   ├── videos.json         latest YouTube videos
-│   └── README.md           about the data folder
-├── tools/
-│   ├── fetch_headlines.py  daily headlines + videos collector
-│   └── headlines.yml       daily job (live copy in .github/workflows/)
-├── manifest.webmanifest    app install info
-└── sw.js                   offline support
-```
-
 ## Work with me
 
 <p>
