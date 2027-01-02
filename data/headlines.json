@@ -1,35 +1,65 @@
 {
-  "updated": "2027-01-01T08:40:06+00:00",
+  "updated": "2027-01-02T08:00:00+00:00",
   "items": [
     {
-      "title": "Robert Eggers breaks down the most disturbing scene in Werwulf: \"You need to see a glimpse of it\"",
-      "link": "https://www.gamesradar.com/entertainment/horror-movies/robert-eggers-breaks-down-the-most-disturbing-scene-in-werwulf-and-when-he-knows-where-to-draw-the-line-you-need-to-see-a-glimpse-of-it/",
-      "source": "GamesRadar",
-      "date": "2027-01-01T08:00:00+00:00"
-    },
-    {
-      "title": "Robert Eggers' research into medieval werewolf lore led him to explore \"childhood trauma\" and \"shame\" in Werwulf",
-      "link": "https://www.gamesradar.com/entertainment/horror-movies/robert-eggers-research-into-medieval-werewolf-lore-led-him-to-explore-childhood-trauma-and-immense-shame-in-werwulf-i-was-reading-between-the-lines/",
-      "source": "GamesRadar",
-      "date": "2027-01-01T08:00:00+00:00"
-    },
-    {
-      "title": "Warren Spector's cancelled stealth game goes open source as fate of studio remains unknown",
-      "link": "https://www.pcgamer.com/games/sim/warren-spectors-cancelled-stealth-game-goes-open-source-as-fate-of-studio-remains-unknown/",
+      "title": "What we expect to see at CES 2027 – from next-gen Intel and AMD CPUs to stunning new OLED gaming monitors, I'm off to Vegas to cover the lot",
+      "link": "https://www.pcgamer.com/hardware/what-we-expect-to-see-at-ces-2027-from-next-gen-intel-and-amd-cpus-to-stunning-new-oled-gaming-monitors-im-off-to-vegas-to-cover-the-lot/",
       "source": "PC Gamer",
-      "date": "2026-12-31T22:00:00+00:00"
+      "date": "2027-01-01T18:00:00+00:00"
     },
     {
-      "title": "Ace Combat 8: Wings of Theve succeeds, in part, because it sticks to \"three basic concepts\" that are \"vital to the series\"",
-      "link": "https://www.gamesradar.com/games/action/ace-combat-8-wings-of-theve-succeeds-in-part-because-it-sticks-to-three-basic-concepts-that-are-vital-to-the-series/",
+      "title": "Dying is an inevitable part of games - but when it happens so often, how can devs make it have an impact?",
+      "link": "https://www.gamesradar.com/games/the-meaning-of-death-dying-is-an-inevitable-part-of-games-but-when-it-happens-so-often-how-can-devs-make-it-have-an-impact/",
       "source": "GamesRadar",
-      "date": "2026-12-31T21:00:00+00:00"
+      "date": "2027-01-01T18:00:00+00:00"
     },
     {
-      "title": "Queen's Domain devs agreed on no sequels, but want to make a Resident Evil-style game next",
-      "link": "https://www.pcgamer.com/games/rpg/queens-domain-devs-agreed-on-no-sequels-but-want-to-make-a-resident-evil-style-game-next/",
+      "title": "It's happening! Skyblivion finally has a release date",
+      "link": "https://www.pcgamer.com/games/the-elder-scrolls/its-happening-skyblivion-finally-has-a-release-date/",
       "source": "PC Gamer",
-      "date": "2026-12-31T20:43:37+00:00"
+      "date": "2027-01-01T17:50:25+00:00"
+    },
+    {
+      "title": "Mattel Reveals an Epic Lineup of DC Comics Figures for 2027",
+      "link": "https://www.ign.com/articles/mattel-reveals-an-epic-lineup-of-dc-comics-figures-for-2027",
+      "source": "IGN",
+      "date": "2027-01-01T17:00:00+00:00"
+    },
+    {
+      "title": "PC Gamer crusty RPG obsessive Ted Litchfield's top 10 games of the year",
+      "link": "https://www.pcgamer.com/games/pc-gamer-crusty-rpg-obsessive-ted-litchfields-top-10-games-of-the-year/",
+      "source": "PC Gamer",
+      "date": "2027-01-01T15:57:33+00:00"
+    },
+    {
+      "title": "Legend of Zelda Nintendo Switch 2 stock is on its way this month, here's where to buy the special edition handheld",
+      "link": "https://www.gamesradar.com/hardware/legend-of-zelda-nintendo-switch-2-stock-is-on-its-way-this-month-heres-where-to-buy-the-special-edition-handheld/",
+      "source": "GamesRadar",
+      "date": "2027-01-01T13:00:00+00:00"
+    },
+    {
+      "title": "Where to start with Magic: The Gathering: Everything a beginner needs to begin playing MTG",
+      "link": "https://www.gamesradar.com/tabletop-gaming/where-to-start-with-magic-the-gathering-everything-a-beginner-needs-to-begin-playing-mtg/",
+      "source": "GamesRadar",
+      "date": "2027-01-01T12:00:00+00:00"
+    },
+    {
+      "title": "Eurogamer readers' top 50 games of 2026 - \"I really didn't want to be this basic\"",
+      "link": "https://www.eurogamer.net/eurogamer-readers-top-50-best-games-of-2026",
+      "source": "Eurogamer",
+      "date": "2027-01-01T10:00:00+00:00"
+    },
+    {
+      "title": "The final RPS Christmas Cracker 2026",
+      "link": "https://www.rockpapershotgun.com/the-final-rps-christmas-cracker-2026",
+      "source": "Rock Paper Shotgun",
+      "date": "2027-01-01T10:00:00+00:00"
+    },
+    {
+      "title": "The Biggest New Game Releases Of January 2027",
+      "link": "https://www.gamespot.com/articles/the-biggest-new-game-releases-of-january-2027/",
+      "source": "GameSpot",
+      "date": "2027-01-01T09:00:00+00:00"
     },
     {
       "title": "Sony Sues US Government to Get Full Tariff Refund Back",
@@ -42,36 +72,6 @@
       "link": "https://www.eurogamer.net/gta-6-sales-estimate-65-million-alinea",
       "source": "Eurogamer",
       "date": "2026-12-31T17:24:40+00:00"
-    },
-    {
-      "title": "2026 was meant to be the year of Linux, but I reckon 2027 will be the year Windows gets its mojo back",
-      "link": "https://www.pcgamer.com/software/operating-systems/2026-was-meant-to-be-the-year-of-linux-but-i-reckon-2027-will-be-the-year-windows-gets-its-mojo-back/",
-      "source": "PC Gamer",
-      "date": "2026-12-31T17:00:00+00:00"
-    },
-    {
-      "title": "Jeremy's most anticipated PC games for 2027",
-      "link": "https://www.rockpapershotgun.com/jeremys-most-anticipated-pc-games-for-2027",
-      "source": "Rock Paper Shotgun",
-      "date": "2026-12-31T17:00:00+00:00"
-    },
-    {
-      "title": "Russia declares Metro developer 4A Games \"undesirable\" weeks before Metro 2039's release",
-      "link": "https://www.eurogamer.net/metro-2039-4a-games-russia-undesirable-organisation",
-      "source": "Eurogamer",
-      "date": "2026-12-31T16:57:30+00:00"
-    },
-    {
-      "title": "The RPS Selection Box: Edwin's bonus games of the year 2026",
-      "link": "https://www.rockpapershotgun.com/the-rps-selection-box-edwins-bonus-games-of-the-year-2026",
-      "source": "Rock Paper Shotgun",
-      "date": "2026-12-31T16:00:00+00:00"
-    },
-    {
-      "title": "Stalker 2's next chapter teased in cryptic New Year video pointing to 2027",
-      "link": "https://www.eurogamer.net/stalker-2-next-chapter-teaser-2027-monolith",
-      "source": "Eurogamer",
-      "date": "2026-12-31T15:41:00+00:00"
     }
   ]
 }
